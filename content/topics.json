@@ -1,0 +1,82 @@
+[
+  {
+    "id": "fifth-plenum-2026",
+    "title": "二十届五中全会《决定》专题",
+    "shortTitle": "五中全会《决定》",
+    "tagline": "持之以恒推进全面从严治党",
+    "description": "以2026年10月党的二十届五中全会通过的《决定》为研究对象，完整收录原文，并从总体概览、逐章深读、中央领导署名文章对照、政策洞察与文稿参考五个层面展开研究。",
+    "status": "published",
+    "featured": true,
+    "issue": "01",
+    "contentKey": "fifth-plenum-2026",
+    "documentTitle": "中共中央关于持之以恒推进全面从严治党若干重大问题的决定",
+    "publishedAt": "2026-11-01",
+    "updatedAt": "2026-12-04"
+  },
+  {
+    "id": "party-congress-report",
+    "title": "党的二十大报告",
+    "shortTitle": "二十大报告",
+    "tagline": "中国式现代化与国家发展战略",
+    "description": "研究党的二十大报告关于中国式现代化、高质量发展与国家战略部署的公开文本。",
+    "status": "upcoming",
+    "featured": false,
+    "issue": "02",
+    "expectedNote": "待更新｜正式名称、年份与文件版本以研究核实为准"
+  },
+  {
+    "id": "third-plenum-2024",
+    "title": "二十届三中全会决定",
+    "shortTitle": "三中全会《决定》",
+    "tagline": "进一步全面深化改革",
+    "description": "研究进一步全面深化改革、推进中国式现代化的部署与政策变化。",
+    "status": "upcoming",
+    "featured": false,
+    "issue": "03",
+    "expectedNote": "待更新｜正式名称、年份与文件版本以研究核实为准"
+  },
+  {
+    "id": "fifteenth-five-year-plan",
+    "title": "十五五规划纲要",
+    "shortTitle": "十五五规划",
+    "tagline": "未来五年的发展方向与战略部署",
+    "description": "研究未来五年经济社会发展的目标、重点任务与政策取向。",
+    "status": "upcoming",
+    "featured": false,
+    "issue": "04",
+    "expectedNote": "待更新｜正式名称、年份与文件版本以研究核实为准"
+  },
+  {
+    "id": "central-economic-work-conference",
+    "title": "中央经济工作会议",
+    "shortTitle": "中央经济工作会议",
+    "tagline": "经济形势与宏观政策",
+    "description": "研究年度经济形势判断、宏观政策取向与重点任务。",
+    "status": "upcoming",
+    "featured": false,
+    "issue": "05",
+    "expectedNote": "待更新｜正式名称、年份与文件版本以研究核实为准"
+  },
+  {
+    "id": "government-work-report",
+    "title": "政府工作报告",
+    "shortTitle": "政府工作报告",
+    "tagline": "年度重点任务与政策变化",
+    "description": "研究年度政府工作目标、重点任务与政策变化。",
+    "status": "upcoming",
+    "featured": false,
+    "issue": "06",
+    "expectedNote": "待更新｜正式名称、年份与文件版本以研究核实为准"
+  },
+  {
+    "id": "soe-reform",
+    "title": "国有企业改革专题",
+    "shortTitle": "国企改革",
+    "tagline": "国企改革、治理与高质量发展",
+    "description": "研究国企改革、公司治理与高质量发展的政策脉络。",
+    "status": "upcoming",
+    "featured": false,
+    "issue": "07",
+    "expectedNote": "待更新｜正式名称、年份与文件版本以研究核实为准"
+  }
+]
