@@ -1,0 +1,31 @@
+{
+  "total": 87,
+  "total_chars": 332957,
+  "by_category": {
+    "治理实践": 11,
+    "历史与政策资料": 10,
+    "思想方法论研究": 18,
+    "原始思想文献": 31,
+    "理论体系研究": 17
+  },
+  "by_grade": {
+    "B": 44,
+    "C": 11,
+    "A": 32
+  },
+  "by_relevance": {
+    "supporting": 16,
+    "background": 25,
+    "core": 46
+  },
+  "by_domain": {
+    "www.qstheory.cn": 78,
+    "www.news.cn": 3,
+    "www.dswxyjy.org.cn": 3,
+    "dangshi.people.cn": 1,
+    "theory.people.com.cn": 1,
+    "marxism.cass.cn": 1
+  },
+  "primary_count": 31,
+  "full_text_ok": 87
+}
