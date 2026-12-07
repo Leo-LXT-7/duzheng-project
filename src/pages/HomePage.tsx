@@ -199,6 +199,50 @@ export default function HomePage() {
         </section>
       )}
 
+      <section className="section thought-entry-section">
+        <div className="container thought-entry-grid">
+          <div className="thought-entry-main">
+            <span className="kicker">思想理论研究 / THOUGHT LAB</span>
+            <h2>读懂政策，也要读懂思想如何形成。</h2>
+            <p>
+              以 31 篇原始文献为底座，重建邓小平理论的思想逻辑，
+              追踪概念在历史中的演化，并在农村改革、经济特区、国企改革与体制转型中检验它的解释力。
+            </p>
+            <div className="thought-entry-actions">
+              <Link to="/thought" className="button button-primary">
+                进入邓小平理论研究 <ArrowIcon size={15} />
+              </Link>
+              <Link to="/thought/map" className="text-link">
+                打开思想图谱
+              </Link>
+            </div>
+          </div>
+          <div className="thought-entry-list" aria-label="思想研究模块">
+            {[
+              ["思想全景", "概念之间的关系，以及每条关系的证据", "map"],
+              ["经典精读", "四篇文献的论证结构重建", "classics"],
+              ["思想演化", "三条概念时间轴", "evolution"],
+              ["决策复盘", "四个历史案例的约束与选择", "cases"],
+              ["问题研究室", "五个当代组织问题", "problems"],
+              ["跨时代研究", "历史文本与当代文件对照", "cross-era"],
+            ].map(([title, text, path], index) => (
+              <Link
+                to={`/thought/${path}`}
+                key={title}
+                className="thought-entry-row"
+              >
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <strong>{title}</strong>
+                  <em>{text}</em>
+                </div>
+                <ArrowIcon size={13} />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section principles-section">
         <div className="container">
           <div className="principles-grid">

@@ -5,6 +5,7 @@ import { CloseIcon, MenuIcon, SearchIcon } from "./Icons";
 const navItems = [
   { to: "/", label: "首页", end: true },
   { to: "/topics", label: "专题库" },
+  { to: "/thought", label: "思想研究" },
   { to: "/library", label: "资料库" },
   { to: "/about", label: "关于读政" },
 ];
@@ -109,7 +110,9 @@ export default function Header() {
             </NavLink>
           ))}
           <Link to="/search" className="mobile-nav-link">
-            <span className="mobile-nav-index">05</span>
+            <span className="mobile-nav-index">
+              {String(navItems.length + 1).padStart(2, "0")}
+            </span>
             全文搜索
           </Link>
         </nav>

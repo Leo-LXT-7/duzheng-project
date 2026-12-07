@@ -6,6 +6,7 @@ import "./styles/global.css";
 import "./styles/pages.css";
 import "./styles/reading.css";
 import "./styles/modules.css";
+import "./styles/thought.css";
 import "./styles/responsive.css";
 
 createRoot(document.getElementById("root")!).render(

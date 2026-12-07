@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import SiteLayout from "./layouts/SiteLayout";
 import AboutPage from "./pages/AboutPage";
@@ -14,6 +14,40 @@ import TopicOverviewPage from "./pages/TopicOverviewPage";
 import TopicSourcesPage from "./pages/TopicSourcesPage";
 import TopicsPage from "./pages/TopicsPage";
 import TopicShell from "./layouts/TopicShell";
+import ThoughtShell from "./layouts/ThoughtShell";
+
+const ThoughtHomePage = lazy(
+  () => import("./pages/thought/ThoughtHomePage"),
+);
+const ThoughtMapPage = lazy(() => import("./pages/thought/ThoughtMapPage"));
+const ClassicsPage = lazy(() => import("./pages/thought/ClassicsPage"));
+const ClassicDetailPage = lazy(
+  () => import("./pages/thought/ClassicDetailPage"),
+);
+const EvolutionPage = lazy(() => import("./pages/thought/EvolutionPage"));
+const CasesPage = lazy(() => import("./pages/thought/CasesPage"));
+const CaseDetailPage = lazy(() => import("./pages/thought/CaseDetailPage"));
+const ProblemsPage = lazy(() => import("./pages/thought/ProblemsPage"));
+const ProblemDetailPage = lazy(
+  () => import("./pages/thought/ProblemDetailPage"),
+);
+const CrossEraPage = lazy(() => import("./pages/thought/CrossEraPage"));
+const CrossEraDetailPage = lazy(
+  () => import("./pages/thought/CrossEraDetailPage"),
+);
+const ThoughtSourcesPage = lazy(
+  () => import("./pages/thought/ThoughtSourcesPage"),
+);
+
+function ThoughtLoading() {
+  return (
+    <section className="page-section">
+      <div className="container narrow">
+        <p className="muted-text">正在加载思想研究内容…</p>
+      </div>
+    </section>
+  );
+}
 
 function ScrollManager() {
   const location = useLocation();
@@ -57,6 +91,27 @@ export default function App() {
             />
             <Route path="insights" element={<InsightsPage />} />
             <Route path="sources" element={<TopicSourcesPage />} />
+          </Route>
+          <Route
+            path="/thought"
+            element={
+              <Suspense fallback={<ThoughtLoading />}>
+                <ThoughtShell />
+              </Suspense>
+            }
+          >
+            <Route index element={<ThoughtHomePage />} />
+            <Route path="map" element={<ThoughtMapPage />} />
+            <Route path="classics" element={<ClassicsPage />} />
+            <Route path="classics/:classicId" element={<ClassicDetailPage />} />
+            <Route path="evolution" element={<EvolutionPage />} />
+            <Route path="cases" element={<CasesPage />} />
+            <Route path="cases/:caseId" element={<CaseDetailPage />} />
+            <Route path="problems" element={<ProblemsPage />} />
+            <Route path="problems/:problemId" element={<ProblemDetailPage />} />
+            <Route path="cross-era" element={<CrossEraPage />} />
+            <Route path="cross-era/:studyId" element={<CrossEraDetailPage />} />
+            <Route path="sources" element={<ThoughtSourcesPage />} />
           </Route>
           <Route path="/library" element={<LibraryPage />} />
           <Route path="/search" element={<SearchPage />} />

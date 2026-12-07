@@ -29,6 +29,7 @@ SITE_SELECTORS = {
             ("div", "id", "content"), ("div", "class", "text")],
     "cass": [("div", "class", "zhengwen"), ("div", "class", "Custom_UnionStyle"),
              ("div", "class", "wzcon"), ("div", "class", "content")],
+    "cpc_history": [("font", "id", "zoom"), ("font", "class", "fbody")],
     "dswxyjy": [("div", "class", "content"), ("div", "class", "TRS_Editor"),
                 ("div", "class", "text"), ("div", "id", "content")],
     "auto": [("div", "class", "text"), ("div", "class", "content"),
@@ -78,7 +79,7 @@ class ContainerParser(HTMLParser):
             self.skip_depth += 1
         if tag == "h1":
             self.in_h1 = True
-        if self.capture_start is None and tag in {"div", "article", "section", "td"}:
+        if self.capture_start is None and tag in {"div", "article", "section", "td", "font"}:
             if self._matches(tag, attrs):
                 self.capture_start = len(self.stack)
                 self.capture_tag = tag

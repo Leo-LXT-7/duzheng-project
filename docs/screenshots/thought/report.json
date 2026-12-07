@@ -1,0 +1,235 @@
+{
+  "errors": [],
+  "summary": [
+    {
+      "name": "thought-home",
+      "path": "/thought",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-map",
+      "path": "/thought/map",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-classics",
+      "path": "/thought/classics",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-classic-detail",
+      "path": "/thought/classics/classic-emancipate",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-evolution",
+      "path": "/thought/evolution",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-cases",
+      "path": "/thought/cases",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-case-detail",
+      "path": "/thought/cases/case-rural",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-problems",
+      "path": "/thought/problems",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-problem-detail",
+      "path": "/thought/problems/problem-path-dependence",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-cross-era",
+      "path": "/thought/cross-era",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-cross-detail",
+      "path": "/thought/cross-era/compare-reform-method",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-sources",
+      "path": "/thought/sources",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-home-mobile",
+      "path": "/thought",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-map-mobile",
+      "path": "/thought/map",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-classic-mobile",
+      "path": "/thought/classics/classic-emancipate",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-case-mobile",
+      "path": "/thought/cases/case-rural",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflow": false
+      }
+    },
+    {
+      "name": "thought-problem-mobile",
+      "path": "/thought/problems/problem-path-dependence",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflow": false
+      }
+    }
+  ],
+  "interactions": {
+    "graphNodeChanged": true,
+    "graphRelationSelected": true,
+    "graphDimmedEdges": 13,
+    "evolutionTrackChanged": true,
+    "classicFontChanged": true,
+    "classicFontBefore": "18px",
+    "classicFontAfter": "20px"
+  }
+}

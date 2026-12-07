@@ -1,0 +1,346 @@
+<HTML>
+<HEAD>
+<TITLE>中国共产党历次全国代表大会数据库</TITLE>
+<meta http-equiv="content-type" content="text/html;charset=GB2312"/>
+<style type="text/css">
+body{
+	margin:0;
+	padding:0;
+	color:#000;
+	text-align:center;
+	font-size:14px;
+	background-color: DDDADA;
+}
+td{ font-size:14px;line-height: 180%;}
+a.red{
+	color:#BB0300;
+	text-decoration:none;
+	font-weight:bold;
+	font-size: 14px;
+}
+a.blue{
+	color:#023E82;
+	text-decoration:none;
+	font-weight:bold;
+	font-size: 12px;
+}
+a.blue12{
+	color:#023E82;
+	text-decoration:none;
+	font-weight:bold;
+	font-size: 14px;
+}
+a.black{color:#000000;text-decoration:none;font-weight:400;}
+.bt1 {
+	font-size: 16px;
+	font-weight: bold;
+	color: #040404;
+}
+.td2 {
+	font-size: 14px;
+	color: #040404;
+}
+a.white{color:#FFFFFF;text-decoration:none;font-weight:400;}
+.STYLE2 {
+	color: #BB0300;
+	font-weight: bold;
+}
+.STYLE3 {color: #FFFFFF}
+.STYLE5 {color: #BA0404; font-weight: bold; }
+.STYLE6 {color: #023E82}
+</style>
+<SCRIPT language=JavaScript src="/img/2007cpc_wenben/content.js"></SCRIPT>
+<script language="JavaScript">
+//加到频道的脚本
+function FieldSearchFormTwo_onsubmit(){
+	var SQLTitle="";
+	if(document.FieldSearchFormTwo.Content.value!=""){
+		var oldStr=document.FieldSearchFormTwo.Content.value;
+		 var searchStr=searchWordPro(oldStr);
+			 SQLTitle="("+"正文=("+ searchStr + ") or "+"标题=("+searchStr+ ") or "+"作者=("+searchStr  + "))";
+			SQLTitle=searchStr;
+			document.FieldSearchFormTwo.searchword.value=SQLTitle;
+			return true;
+	}else
+	{
+	alert("检索表达式不允许为空！");
+	return false;
+	}
+}
+function searchWordPro(vsearchWord){
+	var tempStr="";
+	var isSpace=false;
+	vsearchWord=alltrim(vsearchWord);
+	var word_array =vsearchWord.split(" ");
+	if(word_array.length<2) return vsearchWord;
+	for (loop=0; loop < word_array.length;loop++)
+	{
+		if((alltrim(word_array[loop]).toLowerCase()=="or") ||(alltrim(word_array[loop]).toLowerCase()=="and")){
+			return vsearchWord;
+		}else{
+			if(loop==0)
+				tempStr=word_array[loop];
+			else{
+				if(alltrim(word_array[loop])!="")
+					tempStr=tempStr+" and "+word_array[loop];
+				}
+		}
+	}
+	return tempStr;
+}
+function alltrim(a_strVarContent) 
+{ 
+var pos1, pos2, newstring; 
+pos1 = 0; 
+pos2 = 0; 
+newstring = "" 
+if ( a_strVarContent.length > 0 ) 
+{ 
+for( i=0; i<a_strVarContent.length; i++) 
+{ 
+if ( a_strVarContent.charAt(i) == " " ) 
+pos1 = pos1 + 1; 
+else 
+break; 
+} 
+for( i=a_strVarContent.length-1; i>=0 ; i--) 
+{ 
+if ( a_strVarContent.charAt(i) == " " ) 
+pos2 = pos2 + 1; 
+else 
+break; 
+} 
+newstring = a_strVarContent.substring(pos1, a_strVarContent.length-pos2) 
+} 
+return newstring; 
+} 
+
+</script>
+</HEAD>
+<BODY BGCOLOR=#FFFFFF LEFTMARGIN=0 TOPMARGIN=0 MARGINWIDTH=0 MARGINHEIGHT=0>
+<!-- ImageReady Slices (head) -->
+<table width="994" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="center" background="/img/17dadata/images/bj_1.jpg"><TABLE WIDTH=980 BORDER=0 CELLPADDING=0 CELLSPACING=0>
+      <TR>
+        <TD COLSPAN=4><IMG SRC="/img/17dadata/images/head_1.jpg" WIDTH=980 HEIGHT=52 ALT=""></TD>
+      </TR>
+      <TR>
+        <TD COLSPAN=4><IMG SRC="/img/17dadata/images/head_2.jpg" WIDTH=980 HEIGHT=56 ALT=""></TD>
+      </TR>
+      <TR>
+        <TD COLSPAN=4><IMG SRC="/img/17dadata/images/head_3.jpg" WIDTH=980 HEIGHT=19 ALT=""></TD>
+      </TR>
+      <TR>
+          <TD width="252" align="center" bgcolor="#F30000"><span class="STYLE3"><a href="aa" class="white">&nbsp;&nbsp;</a></span></TD>
+        <TD><IMG SRC="/img/17dadata/images/head_5.jpg" WIDTH=440 HEIGHT=43 ALT=""></TD>
+        <TD><IMG SRC="/img/17dadata/images/head_6.jpg" ALT="" WIDTH=110 HEIGHT=43 border="0" usemap="#Map"></TD>
+        <TD><IMG SRC="/img/17dadata/images/head_7.jpg" ALT="" WIDTH=178 HEIGHT=43 border="0" usemap="#Map2"></TD>
+      </TR>
+    </TABLE></td>
+  </tr>
+  <tr>
+    <td align="center" background="/img/17dadata/images/bj_1.jpg"><table width="980" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td width="43" valign="top"><img src="/img/17dadata/images/bj_left.jpg" width="43" height="484"></td>
+        <td valign="top"><table width="97%" border="0" cellspacing="0" cellpadding="0">
+          <tr>
+            <td align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+              
+			  <tr><FORM name=FieldSearchFormTwo onsubmit="return FieldSearchFormTwo_onsubmit();" 
+    action=http://search.people.com.cn/was40/cpc/GB/cpccongressindex.jsp?type=1&channel=历次党代会 method=post>
+                <td width="32%" height="34" align="center" valign="bottom">
+                  <input name="Content" type="text" size="25" maxlength="50"><input  type="hidden"name="searchword">
+                  &nbsp;<input type="image" src="/img/17dadata/images/js_2.jpg" width="37" height="20" border="0" align="absmiddle"  name="Submit" value="submit"></td></form>
+                <td width="68%" height="34"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td background="/img/17dadata/images/top_bj.jpg"><a href="http://cpc.people.com.cn/" class="red">中国共产党新闻</a> &gt;&gt; <a href="http://cpc.people.com.cn/GB/64162/index.html" class="red">资料中心</a> &gt;&gt; <a href="http://cpc.people.com.cn/GB/64162/64168/index.html" class="red">历次党代会</a> &gt;&gt; <a href="http://cpc.people.com.cn/GB/64162/64168/64567/index.html" class="red">第十四次（1992年10月12日至19日 北京）</a> &gt;&gt; <a href="http://cpc.people.com.cn/GB/64162/64168/64567/65446/index.html" class="red">第十四次全国代表大会</a></td>
+                  </tr>
+                  <tr>
+                    <td><img src="/img/17dadata/images/top_p1.jpg" width="586" height="3"></td>
+                  </tr>
+                </table></td>
+                </tr>
+            </table>
+              <table width="99%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td width="32%" align="center" valign="top"><table width="237" border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                      <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                      <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href="/GB/64162/64168/index.html" class="blue12">返回首页</a></td>
+                      <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                    </tr>
+                  </table>
+                    <table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/415039/index.html' target='_blank' class="red">中国共产党第十九次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/351850/index.html' target='_blank' class="red">中国共产党第十八次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/106155/index.html' target='_blank' class="red">中国共产党第十七次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64569/index.html' target='_blank' class="red">中国共产党第十六次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64568/index.html' target='_blank' class="red">中国共产党第十五次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64567/index.html' target='_blank' class="red">中国共产党第十四次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64566/index.html' target='_blank' class="red">中国共产党第十三次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64565/index.html' target='_blank' class="red">中国共产党第十二次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64563/index.html' target='_blank' class="red">中国共产党第十一次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64562/index.html' target='_blank' class="red">中国共产党第十次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64561/index.html' target='_blank' class="red">中国共产党第九次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64560/index.html' target='_blank' class="red">中国共产党第八次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64559/index.html' target='_blank' class="red">中国共产党第七次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64558/index.html' target='_blank' class="red">中国共产党第六次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64557/index.html' target='_blank' class="red">中国共产党第五次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64556/index.html' target='_blank' class="red">中国共产党第四次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64555/index.html' target='_blank' class="red">中国共产党第三次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64554/index.html' target='_blank' class="red">中国共产党第二次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table><table width="242" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="7" valign="middle"><img src="/img/17dadata/images/td_left.jpg" width="7" height="33"></td>
+                        <td align="center" background="/img/17dadata/images/td_bj.jpg"><a href='http://cpc.people.com.cn/GB/64162/64168/64553/index.html' target='_blank' class="red">中国共产党第一次全国代表大会</a></td>
+                        <td width="7"><img src="/img/17dadata/images/td_right.jpg" width="7" height="33"></td>
+                      </tr>
+                    </table> 
+                        <p>&nbsp;</p>                    </td>
+                  <td width="68%" align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+ <tr>
+                      <td height="35" align="center" >加快改革开放和现代化建设步伐&nbsp;&nbsp;夺取有中国特色社会主义事业的更大胜利</td>
+                    </tr>
+                    <tr>
+                      <td height="35" align="center" class="bt1">江泽民在中国共产党第十四次全国代表大会上的报告</td>
+                    </tr>
+ <tr>
+                      <td height="35" align="center">（１９９２年１０月１２日）</td>
+                    </tr>
+                    <tr>
+                      <td align="right"><span class="STYLE6">【</span><a href="#" class="blue">字号</a> <a onclick="return doZoom(16)" class="blue">大</a> <a onclick="return doZoom(14)" class="blue">中</a> <a onclick="return doZoom(12)" class="blue">小</a><span class="STYLE6">】【</span><a href='http://bbs1.people.com.cn/boardList.do?action=postList&boardId=12' class="blue">论坛</a><span class="STYLE6">】</span><a  href="#" onclick="window.print();" class="blue">【打印</a><span class="STYLE6">】</span><a 
+					  onclick="window.close();" href="#" class="blue">【关闭</a><span class="STYLE6">】</span></td>
+                    </tr>
+                    <tr>
+                      <td align="center"></td>
+                    </tr>
+                    <tr>
+                      <td><img src="/img/17dadata/images/td_bjt.jpg" width="573" height="13"></td>
+                    </tr>
+                    <tr>
+                      <td><p><FONT class=fbody id=zoom>　　同志们：<br><br>　　中国共产党第十四次全国代表大会，在我国加快改革开放和现代化建设的新形势下召开了！现在，我代表十三届中央委员会向大会作报告。<br><br>　　这次大会肩负着重大的历史使命。全党同志和全国各族人民都寄希望于我们这次大会，世界上关心中国的朋友都注视着我们这次大会。我们相信，经过全体代表的共同努力，这次大会一定能开成团结的大会，胜利的大会。<br><br>　　十一届三中全会以来，在邓小平同志建设有中国特色社会主义理论的指导下，我们党和人民锐意改革，努力奋斗，整个国家焕发出了勃勃生机，中华大地发生了历史性的伟大变化。社会生产力获得新的解放。安定团结的政治局面不断巩固。十一亿人民的温饱问题基本解决，正在向小康迈进。我国经济建设上了一个大台阶，人民生活上了一个大台队，综合国力上了一个大台阶。在世界风云急剧变幻的情况下，中国的社会主义制度经受住严峻的考验，显示了强大的生命力。<br><br>　　邓小平同志今年初视察南方的重要谈话，极大地鼓舞了全党同志和全国各族人民。广大干部和群众思想更加解放，精神更加振奋，上下团结一致，到处热气腾腾，进一步展现出中华民族实现伟大理想的壮丽前景。<br><br>　　十三届中央委员会全面分析了当前形势，一致认为，现在国内条件具备，国际环境有利，既有挑战，更有机遇，是我们加快发展的好时机。这次代表大会的任务是：以邓小平同志建设有中国特色社会主义的理论为指导，认真总结十一届三中全会以来十四年的实践经验，确定今后一个时期的战略部署，动员全党同志和全国各族人民，进一步解放思想，把握有利时机，加快改革开放和现代化建设步伐，夺取有中国特色社会主义事业的更大胜利。<br><br>　　一、十四年伟大实践的基本总结<br><br>　　十四年来，我们从事的事业，就是坚持党的基本路线，通过改革开放，解放和发展生产力，建设有中国特色的社会主义。就其引起社会变革的广度和深度来说，是开始了一场新的革命。它的实质和目标，是要从根本上改变束缚我国生产力发展的经济体制，建立充满生机和活力的社会主义新经济体制，同时相应地改革政治体制和其他方面的体制，以实现中国的社会主义现代化。<br><br>　　在我们党的历史上，以毛泽东同志为核心的第一代中央领导集体，领导全党和全国各族人民，经过长期奋斗，夺取了新民主主义革命的胜利，进而建立起社会主义基本制度，解放和发展了生产力，把一百多年来受尽外国侵略欺凌的半殖民地半封建的旧中国，变成了独立的人民当家做主的社会主义新中国。这场中国有史以来最伟大的革命，开辟了中国历史的新纪元。以邓小平同志为核心的第二代中央领导集体，领导全党和全国各族人民开始的又一次伟大革命，是要进一步解放和发展生产力，经过长期奋斗，把中国由不发达的社会主义国家变成富强民主文明的社会主义现代化国家，使社会主义优越性在中国充分体现出来。这场新的革命，是在过去革命取得成功和社会主义建设取得巨大成就的基础上进行的，是在我们党领导下有秩序有步骤地进行的。它不是要改变我们社会主义制度的性质，而是社会主义制度的自我完善和发展。它也不是原有经济体制的细枝末节的修补，而是经济体制的根本性变革。原有经济体制有它的历史由来，起过重要的积极作用，但是随着条件的变化，越来越不适应现代化建设的要求，十四年改革带来的最深刻的变化，就是摆脱了许多思想上和体制上的禁锢，调动起广大人民群众的积极性，拥有十一亿人口的中国正在创造着充满活力的社会主义。<br><br>　　在这次党的全国代表大会上，对十四年来党领导人民进行的伟大实践作一个历史的回顾，对党在实践过程中形成的基本理论、基本路线和一系列战略决策作出郑重的结论，是非常必要的。这对于进一步统一全党思想，坚持党的基本理论和基本路线不动摇，把有中国特色社会主义的伟大事业继续推向前进，具有重大的现实意义和长远意义。<br><br>　　大家都记得，粉碎“四人帮”的胜利从危难中挽救了党和国家，但“文化大革命”遗留下来的政治、思想、组织和经济上的混乱还极其严重。那时要摆脱困境，打开局面，是多么不容易。一九七八年召开的十一届三中全会和全会形成的以邓小平同为核心的中央领导集体，承担起艰巨的使命，实现了伟大的历史性转折，开创了我国社会主义事业发展的新时期。<br><br>　　我们党在十一届三中全会前后领导和支持了关于实践是检验真理唯一标准的大讨论。这场讨论冲破个人崇拜和“两个凡是”的束缚，重新确立了解放思想，实事求是的思想路线。这是思想路线的拨乱反正。<br><br>　　我们党在十一届三中全会上毅然抛弃“以阶级斗争为纲”这个不适用于社会主义社会的“左”的错误方针，把党和国家的工作中心转移到经济建设上来。这是政治路线的拨乱反正。在确定工作中心转移的同时，作出了实行改革开放的伟大决策，并针对拨乱反正过程中出现的错误思潮，旗帜鲜明地强调必须坚持社会主义道路、坚持人民民主专政、坚持中国共产党的领导、坚持马克思列宁主义毛泽东思想。“一个中心、两个基本点”的思想开始形成，奠定了新时期党的基本路线的基础。<br><br>　　我们党强调必须以正确的组织路线来保证正确的思想路线和政治路线的实现。根据历史转折的新要求，加强党的组织建设，逐步调整和充实各级领导班子，提出干部队伍革命化、年轻化、知识化、专业化的方针，废除干部领导职务实际存在的终身制，实行新老干部的合作与交替。<br><br>　　我们党对重大历史是非作了认真的清理。采取一系列措施，平反冤假错案，落实了有利于增强党的团结和调动一切积极因素的各项政策。十一届六中全会专门作出关于建国以来党的若干历史问题的决议，根本否定了“文化大革命”和“无产阶级专政下继续革命”的理论，同时坚决顶住否定毛泽东同志和毛泽东思想的错误思潮，维护了毛泽东同志的历史地位，肯定了毛泽东思想的指导作用。随着国内局势的发展和国际局势的变化，越来越显示出党作出这个重大决策的勇气和远见。<br><br>　　在拨乱反正基本完成的基础上，一九八二年召开了党的第十二次全国代表大会，这次大会提出“把马克思主义的普遍真理同我国的具体实际结合起来，走自己的道路，建设有中国特色的社会主义”的思想，确定分两步走在本世纪末实现国民生产总值翻两番的目标。随后又提出第三步到下世纪中叶基本实现社会主义现代化的战略。我们党举起了一面引导全国各族人民迈向二十一世纪的伟大旗帜。<br><br>　　新时期最鲜明的特点是改革开放。改革开放从十一届三中全会起步，十二大以后全面展开。它经历了从农村改革到城市改革，从经济体制的改革到各方面体制的改革，从对内搞活到对外开放的波澜壮阔的历史进程。<br><br>　　改革从农村开始，这是符合中国国情的战略决策。实行家庭联产承包，是中国农民的伟大创造。党中央尊重群众愿望，积极支持试验，几年功夫在全国推开。废除人民公社，又不走土地私有化道路，而是实行家庭联产承包为主，统分结合、双层经营，解决了我国社会主义农村体制的重大问题。八亿农民获得对土地的经营自主权，加上基本取消农产品的统购派购，放开大部分农产品价格，从而使农业生产摆脱长期停滞的困境，农村经济向着专业化、商品化、社会化迅速发展，广大城乡人民得到显著实惠，带动了整个改革和建设事业。乡镇企业异军突起，是中国农民的又一个伟大创造。它为农村剩余劳动力从土地上转移出来，为农村致富和逐步实现现代化，为促进工业和整个经济的改革和发展，开辟了一条新路。<br><br>　　适应改革从农村向城市发展的新形势，十二届三中全会通过了关于经济体制改革的决定。这个决定提出我国社会主义经济是公有制基础上的有计划商品经济，突破把计划经济同商品经济对立起来的传统观念，是对马克思主义政治经济学的新发展，为全面经济体制改革提供了新的理论指导。接着，党相继决定对科技体制和教育体制进行改革，并进一步提出政治体制改革的目标和任务。<br><br>　　兴办深圳、珠海、汕头、厦门四个经济特区是对外开放的重大步骤，是利用国外资金、技术、管理经验来发展社会主义经济的崭新试验，取得了很大成就。实践证明，经济特区姓“社”不姓“资”。在兴办经济特区之后，又相继开放沿海十几个城市，在长江三角洲、珠江三角洲、闽东南地区、环渤海地区开辟经济开放区，批准海南建省并成为经济特区。对外开放不断扩大，两亿人口的沿海地带迅速发展，有力地推动了全国的改革开放和经济建设。<br><br>　　改革和建设的顺利进行，需要强有力的思想和政治保证。党提出一系列“两手抓”的战略方针，强调一手抓改革开放，一手抓打击犯罪；一手抓经济建设，一手抓民主法制；一手抓物质文明，一手抓精神文明。十二届六中全会专门作出决议，指出我们的精神文明建设必须是推动社会主义现代化建设的精神文明建设，是促进全面改革和实行对外开放的精神文明建设，是坚持四项基本原则的精神文明建设。党还强调在整个社会主义现代化建设进程中都要进行反对资产阶级自由化的教育和斗争。<br><br>　　一九八七年召开了党的第十三次全国代表大会。这次大会的主要历史功绩，是比较系统地论述了我国社会主义初级阶段的理论，明确概括和全面阐发了党的“一个中心、两个基本点”的基本路线。大会高度评价十一届三中全会以来开始找到建设有中国特色社会主义道路的伟大意义，强调指出，这是马克思主义与中国实践相结合的过程中，继找到中国新民主主义革命道路、实现第一次历史性飞跃之后的第二次历史性飞跃。<br><br>　　十三大以来的五年，是我们沿着有中国特色的社会主义道路继续前进的五年。在国际国内的复杂艰难情况下，党团结和领导全国各族人民，克服种种困难，实现了社会稳定、政治稳定和经济发展。我国经济从一九八四年到一九八八年经历了一个加速发展的飞跃时期，展现了农业和工业、农村和城市、改革和发展相互促进的生动局面，整个国民经济提高到一个新的水平。同时在前进中也出现了一些问题，主要是物价波动大了一点，重复建设比较严重。党决定用一段时间治理经济环境、整顿经济秩序，以利于更好地推进改革和建设。一九八九年春夏之交发生了一场政治风波，党和政府依靠人民，旗帜鲜明地反对动乱，平息在北京发生的反革命暴乱，捍卫了社会主义国家政权，维护了人民的根本利益，保证了改革开放和现代化建设继续前进。与此同时，中央明确宣告，党的基本路线和十三大的决策是正确的，绝不因为发生这场政治风波而动摇。十三届四中全会选出新的中央领导集体。党中央全面坚持党的基本路线，继续抓住经济建设这个中心，努力纠正“一手比较硬，一手比较软”的现象，加强思想政治工作和党的建设工作。在国际局势剧变的情况下，党按照冷静观察、沉着应付的方针，坚持把注意力集中在办好我们自己的事情上，相继作出关于加强廉政建设的决定，关于进一步治理整顿、深化改革的决定，关于加强党同人民群众联系的决定，关于上海浦东开发开放的决策，关于国民经济和社会发展十年规划和“八五”计划的建议，关于搞好国营大中型企业的决定，关于进一步加强农业和农村工作的决定。党在历史关键时刻作出的这些重大决策，是完全正确的。<br><br>　　今年初邓小平同志视察南方发表重要谈话，精辟地分析了当前国际国内形势，科学地总结了十一届三中全会以来党的基本实践和基本经验，明确地回答了这些年来经常困扰和束缚我们思想的许多重大认识问题。谈话强调基本路线要管一百年，动摇不得，要求我们思想更解放一点，改革开放的胆子更大一点，建设的步子更快一点，千万不可丧失时机。今年三月中央政治局召开全体会议，完全赞同邓小平同志的重要谈话，认为谈话不仅对当前的改革和建设，对开好党的十四大，具有十分重要的指导作用，而且对整个社会主义现代化建设事业具有重大而深远的意义。接着，党中央和国务院作出关于加快改革开放和经济发展的一系列决定。以邓小平同志的谈话和今年三月中央政治局全体会议为标志，我国改革开放和现代化建设事业进入了一个新的阶段。<br><br>　　回顾十四年走过的道路，我们在工作中也发生过失误和偏差，现在还面临着很多困难和问题，人民群众还有不少意见和一些不满意的地方。但是总起来说，全党全国人民公认的事实是：这十四年是真正集中力量进行社会主义现代化建设的十四年，是人民生活水平提高最快的十四年，开创了历史的新局面，取得了举世瞩目的成就，党赢得了广大人民群众的拥护。<br><br>　　我们党所以能够取得这样的胜利，根本原因是在十四年的伟大实践中，坚持把马克思主义基本原理同中国具体实际相结合，逐步形成和发展了建设有中国特色社会主义的理论。从《共产党宣言》发表以来一百几十年间，俄国十月革命、中国革命和其他一些国家革命的胜利，证明无产阶级领导人民夺取政权是能够成功的。至于如何建设社会主义，也取得了巨大成就和宝贵经验，但是总的来说还需要很好地探索。近几年国际上发生的急剧变化，使这个问题更加引人深思。中国共产党历来坚持独立自主地进行革命和建设，历来认为中国社会主义的命运归根到底取决于我们自己，取决于党的理论和路线，取决于党同人民的团结奋斗。十四年来，社会主义在中国的新局面和新成就，更使我们从历史的比较和国际的观察中认识到，我们党建设有中国特色社会主义的理论是正确的，是符合最广大人民的利益和要求的。这个理论，第一次比较系统地初步回答了中国这样的经济文化比较落后的国家如何建设社会主义、如何巩固和发展社会主义的一系列基本问题，用新的思想、观点，继承和发展了马克思主义。<br><br>　　建设有中国特色社会主义理论的主要内容是：<br><br>　　在社会主义的发展道路问题上，强调走自己的路，不把书本当教条，不照搬外国模式，以马克思主义为指导，以实践作为检验真理的唯一标准，解放思想，实事求是，尊重群众的首创精神，建设有中国特色的社会主义。<br><br>　　在社会主义的发展阶段问题上，作出了我国还处在社会主义初级阶段的科学论断，强调这是一个至少上百年的很长的历史阶段，制定一切方针政策都必须以这个基本国情为依据，不能脱离实际，超越阶段。<br><br>　　在社会主义的根本任务问题上，指出社会主义的本质是解放生产力，发展生产力，消灭剥削，消除两极分化，最终达到共同富裕。强调现阶段我国社会的主要矛盾是人民日益增长的物质文化需要同落后的社会生产之间的矛盾，必须把发展生产力摆在首要位置，以经济建设为中心，推动社会全面进步。判断各方面工作的是非得失，归根到底，要以是否有利于发展社会主义社会的生产力，是否有利于增强社会主义国家的综合国力，是否有利于提高人民的生活水平为标准。科学技术是第一生产力，经济建设必须依靠科技进步和劳动者素质的提高。<br><br>　　在社会主义的发展动力问题上，强调改革也是一场革命，也是解放生产力，是中国现代化的必由之路，僵化停滞是没有出路的。经济体制改革的目标，是在坚持公有制和按劳分配为主体、其他经济成分和分配方式为补充的基础上，建立和完善社会主义市场经济体制。政治体制改革的目标，是以完善人民代表大会制度、共产党领导的多党合作和政治协商制度为主要内容，发展社会主义民主政治。同经济、政治的改革和发展相适应，以“有理想、有道德、有文化、有纪律”为目标，建设社会主义精神文明。<br><br>　　在社会主义建设的外部条件问题上，指出和平与发展是当代世界两大主题，必须坚持独立自主的和平外交政策，为我国现代化建设争取有利的国际环境。强调实行对外开放是改革和建设必不可少的，应当吸收和利用世界各国包括资本主义发达国家所创造的一切先进文明成果来发展社会主义，封闭只能导致落后。<br><br>　　在社会主义建设的政治保证问题上，强调坚持社会主义道路、坚持人民民主专政、坚持中国共产党的领导、坚持马克思列宁主义毛泽东思想。这四项基本原则是立国之本，是改革开放和现代化建设健康发展的保证，又从改革开放和现代化建设获得新的时代内容。<br><br>　　在社会主义建设的战略步骤问题上，提出基本实现现代化分三步走。在现代化建设的长过程中要抓住时机，争取出现若干个发展速度比较快、效益又比较好的阶段，每隔几年上一个台阶。贫穷不是社会主义，同步富裕又是不可能的，必须允许和鼓励一部分地区一部分人先富起来，以带动越来越多的地区和人们逐步达到共同富裕。<br><br>　　在社会主义的领导力量和依靠力量问题上，强调作为工人阶级先锋队的共产党是社会主义事业的领导核心，党必须适应改革开放和现代化建设的需要，不断改善和加强对各方面工作的领导，改善和加强自身建设。执政党的党风，党同人民群众的联系，是关系党生死存亡的问题。必须依靠广大工人、农民、知识分子，必须依靠各民族人民的团结，必须依靠全体社会主义劳动者、拥护社会主义的爱国者和拥护祖国统一的爱国者的最广泛的统一战线。党领导的人民军队是社会主义祖国的保卫者和建设社会主义的重要力量。<br><br>　　在祖国统一的问题上，提出“一个国家、两种制度”的创造性构想。在一个中国的前提下，国家的主体坚持社会主义制度，香港、澳门、台湾保持原有的资本主义制度长期不变，按照这个原则来推进祖国和平统一大业的完成。<br><br>　　建设有中国特色社会主义的理论还有其他许多内容，还要在研究新情况、解决新问题的过程中，在实践检验中继续丰富、完善和发展。<br><br>　　在建设有中国特色社会主义理论的指导下，我们党形成了社会主义初级阶段的基本路线，这就是：领导和团结全国各族人民，以经济建设为中心，坚持四项基本原则，坚持改革开放，自力更生，艰苦创业，为把我国建设成为富强、民主、文明的社会主义现代化国家而奋斗。“一个中心、两人基本点”，是这条路线的简明概括。同这条路线相适应，我们党还形成了包括经济、政治、科技、教育、文化、军事、外交等各方面的一整套方针政策。这条路线和这些方针政策也都要在实践中继续丰富、完善和发展。<br><br>　　建设有中国特色社会主义的理论，是在和平与发展成为时代主题的历史条件下，在我国改革开放和社会主义现代化建设的实践过程中，在总结我国社会主义胜利和挫折的历史经验并借鉴其他国家社会主义兴衰成败历史经验的基础上，逐步形成和发展起来的。它是马克思列宁主义基本原理与当代中国实际和时代特征相结合的产物，是毛泽东思想的继承和发展，是全党全国人民集体智慧的结晶，是中国共产党和中国人民最可珍贵的精神财富。邓小平同志是我国社会主义改革开放和现代化建设的总设计师。他尊重实践，尊重群众，时刻关注最广大人民的利益和愿望，善于概括群众的经验和创造，敏锐地把握时代发展的脉搏和契机，既继承前人又突破陈规，表现出了开辟社会主义建设新道路的巨大政治勇气和开拓马克思主义新境界的巨大理论勇气，对建设有中国特色社会主义理论的创立做出了历史性的重大贡献。<br><br>　　十四年伟大实践的经验，集中到一点，就是要毫不动摇地坚持以建设有中国特色社会主义理论为指导的党的基本路线。这是我们事业能够经受风险考验，顺利达到目标的最可靠的保证。<br><br>　　坚持党的基本路线不动摇，关键是坚持以经济建设为中心不动摇。社会主义基本制度建立后，由于国内因素和国际影响，阶级斗争还将在一定范围内长期存在，在某种条件下还有可能激化，我们必须清醒地认识和正确地处理这方面的问题。但是，我国社会的主要矛盾已经不是阶级斗争，经济建设已经成为我们的中心任务。除非发生大规模外敌入侵，无论在什么情况下都不能动摇这个中心。在历史上，由于没有能够清醒对待国际国内某些事件，我们有过离开经济建设这个中心的严重教训。这十四年，尽管国际国内发生了这样那样的重大事件，我们都没有动摇这个中心，今后还必须坚定不移地这样做。<br><br>　　坚持党的基本路线不动摇，必须把改革开放同四项基本原则统一起来。有中国特色的社会主义所以具有蓬勃的生命力，就在于它是实行改革开放的社会主义。我们的改革开放所以能够健康发展，就在于它是有利于巩固和发展社会主义的改革开放。坚持四项基本原则，坚持改革开放，都是为了更好地解放和发展生产力。在把握“一个中心、两个基本点”的问题上，在党内特别是领导干部中要警惕右，但主要是防止“左”。右的表现主要是否定四项基本原则，搞资产阶级自由化，甚至制造政治动乱。“左”的表现主要是否定改革开放，认为和平演变的主要危险来自经济领域，甚至用“阶级斗争为纲”的思想影响和冲击经济建设这个中心。右可以葬送社会主义，“左”也可以葬送社会主义。在我们党的历史上，“左”的思想根深蒂固。“左”带有革命色彩，拿大帽子吓唬人，好像越“左”越革命。在建设社会主义的进程中，从一九五七年起的二十年间出现的错误，主要都是“左”。改革开放要探索和开辟新的道路，突破束缚生产力发展的体制和观念，阻力主要来自“左”。现在明确要警惕右但主要是防止“左”，目的在于使全党同志特别是领导干部深刻吸取历史教训，密切结合当前实际，联系自己的思想和工作，提高贯彻执行党的基本路线的自觉性和坚定性，解放思想，同心同德，把经济建设和各项事业搞上去。对思想认识问题和工作实践中的不同意见以至偏差，要实事求是地具体分析，不要随意说成是政治倾向上的“左”或右。<br><br>　　坚持党的基本路线不动摇，必须巩固和发展团结稳定的政治局面。没有政治稳定，社会动荡不安，什么改革开放，什么经济建设，统统搞不成。必须坚持四项基本原则，坚决排除一切导致中国混乱甚至动乱的因素。同时，如果不坚持经济建设为中心，不实行改革开放，没有经济的发展，也不可能有巩固的团结和稳定。基本路线不变，社会政治稳定，有了这两条，我们就能够不断地胜利前进。<br><center><a href="/GB/64162/64168/64567/65446/4526308.html" class="abl2">【1】&nbsp;</a><a href="/GB/64162/64168/64567/65446/4526311.html" class="abl2">【2】&nbsp;</a><a href="/GB/64162/64168/64567/65446/4526312.html" class="abl2">【3】&nbsp;</a><a href="/GB/64162/64168/64567/65446/4526313.html" class="abl2">【4】&nbsp;</a><a href="/GB/64162/64168/64567/65446/4526314.html" class="abl2">【5】&nbsp;</a></center><br><center><table border="0" align="center">&nbsp;<tr><td><a href="/GB/64162/64168/64567/65446/4526311.html"><img src="/img/next_b.gif" border="0"></a></td></tr></table></center></font></p>
+                            <br>
+                           <br>
+                        </p></td>
+                    </tr>
+                  </table></td>
+                </tr>
+              </table></td>
+          </tr>
+        </table></td>
+        <td width="49" valign="top"><img src="/img/17dadata/images/bj_right.jpg" width="50" height="555"></td>
+      </tr>
+    </table>
+      <table width="994" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+          <td height="21"><table width="994" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+              <td>&nbsp;</td>
+            </tr>
+          </table>
+          <img src="/img/17dadata/images/bottom.jpg" width="994" height="35"></td>
+        </tr>
+        <tr>
+          <td height="79" align="center" valign="middle" bgcolor="#DDDADA">人 民 网 版 权 所 有 ，未 经 书 面 授 权 禁 止 使 用<br>
+Copyright &copy; 1997-2007 by www.people.com.cn. all rights reserved<br></td>
+        </tr>
+      </table>
+    </tr>
+      </table></td>
+  </tr>
+</table>
+<!-- End ImageReady Slices -->
+<img src="http://counter.people.cn:8000/c.gif?id=4526308" width=0 height=0 style="display:none;"> 
+<map name="Map"><area shape="rect" coords="11,1,104,38" href="#"></map>
+<map name="Map2"><area shape="rect" coords="4,2,130,42" href="#"></map></BODY>
+</HTML>
