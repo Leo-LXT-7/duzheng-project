@@ -1,0 +1,90 @@
+{
+  "section": {
+    "kicker": "思想理论研究 · THOUGHT LAB",
+    "title": "思想理论研究",
+    "subtitle": "从原典出发，理解思想如何形成、演化，并进入实践。",
+    "lead": "读政以原始文献为经，以历史实践为纬，逐专题重建思想逻辑。目前已开放邓小平理论研究；毛泽东思想与习近平新时代中国特色社会主义思想研究正在准备资料与研究框架。",
+    "description": "三个专题各自建立文献底座、问题清单与证据标准，不把一个专题的结论套到另一个专题，也不以「待研究」为名填充未经核实的内容。",
+    "currentSystemId": "deng-xiaoping",
+    "methodNote": "先读原文，再读研究；先看证据，再看结论。",
+    "disclaimer": "思想体系划分与模块分类是读政的研究框架，不是官方理论体系分类。原文引用以权威版本与正式文献为准，研究分析统一标注为「读政解读」。待研究专题只公开拟研究范围，不提供未经核实的结论。",
+    "systemsKicker": "思想体系 / THOUGHT SYSTEMS",
+    "systemsTitle": "三个专题，同一套证据标准",
+    "systemsDescription": "毛泽东思想、邓小平理论与习近平新时代中国特色社会主义思想，是读政思想研究的三个长期专题。每个专题独立建立文献范围、问题清单与证据标准；待研究专题只公开拟研究范围，不设阅读页面。",
+    "systemsNote": "「待研究」不是内容占位，而是研究状态说明：文献范围、版本核对与研究框架完成前，不开放阅读页面，也不提供未经核实的判断。"
+  },
+  "systems": [
+    {
+      "id": "mao-zedong",
+      "title": "毛泽东思想研究",
+      "shortTitle": "毛泽东思想",
+      "period": "1921—1976",
+      "status": "upcoming",
+      "statusLabel": "待研究",
+      "summary": "以新民主主义革命、社会主义革命和建设时期的原典与党史文献为基础，研究实事求是、群众路线、独立自主等思想的历史形成与方法意义。",
+      "questions": [
+        "实事求是的方法如何在具体历史条件中形成？",
+        "群众路线、调查研究与决策之间是什么关系？",
+        "哪些经验具有长期方法意义，哪些属于特定历史条件？"
+      ],
+      "note": "文献范围、版本校勘与研究框架正在准备中。本专题暂不开放阅读页面。",
+      "portrait": {
+        "src": "/images/thought/portrait-mao-1950.jpg",
+        "alt": "毛泽东 1950 年官方肖像",
+        "caption": "1950 年官方肖像 · 公有领域",
+        "credit": "陈正青摄，1950 年 11 月 10 日；Associated Press / Wikimedia Commons",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mao_Zedong_1950_Portrait_(3x4_cropped).jpg",
+        "position": "50% 50%"
+      }
+    },
+    {
+      "id": "deng-xiaoping",
+      "title": "邓小平理论研究",
+      "shortTitle": "邓小平理论",
+      "period": "1977—1992",
+      "status": "published",
+      "statusLabel": "已开放",
+      "summary": "从 31 篇《邓小平文选》原始文献出发，重建思想逻辑，追踪概念演化，并在农村改革、经济特区、国企改革与体制转型中检验解释力。",
+      "highlights": ["31 篇原始文献", "4 篇经典精读", "6 个研究模块"],
+      "href": "/thought/map",
+      "note": "研究内容持续更新；页面中的判断均可回到原始文献与正式资料。",
+      "portrait": {
+        "src": "/images/thought/portrait-deng-1979.jpg",
+        "alt": "邓小平 1979 年访问美国期间的照片",
+        "caption": "1979 年访美 · 美国政府作品 / 公有领域",
+        "credit": "White House photograph, 1979；U.S. National Archives（NARA 183165）/ Wikimedia Commons",
+        "license": "Public domain (U.S. Government work)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deng_Xiaoping.jpg",
+        "position": "50% 50%"
+      }
+    },
+    {
+      "id": "xi-jinping",
+      "title": "习近平新时代中国特色社会主义思想研究",
+      "shortTitle": "习近平新时代中国特色社会主义思想",
+      "period": "2012—",
+      "status": "upcoming",
+      "statusLabel": "待研究",
+      "summary": "以党的十九大、十九届六中全会、党的二十大报告和习近平总书记重要著作、重要讲话为文献基础，研究新时代治国理政思想的形成脉络与实践展开。",
+      "questions": [
+        "新时代理论如何回应中国之问、世界之问、人民之问、时代之问？",
+        "「两个结合」在具体文本与实践中如何展开？",
+        "中国式现代化的理论表述与政策实践如何相互塑造？"
+      ],
+      "note": "当代文献数量大、版本多，资料范围与核对标准正在建立。本专题暂不开放阅读页面。",
+      "portrait": {
+        "src": "/images/thought/portrait-xi-2019.jpg",
+        "alt": "习近平 2019 年照片",
+        "caption": "2019 年 · 俄罗斯总统新闻局 / CC BY 4.0",
+        "credit": "Press Service of the President of the Russian Federation；Roman Kubanskiy / Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xi_Jinping_portrait_2019.jpg",
+        "position": "50% 50%"
+      }
+    }
+  ]
+}

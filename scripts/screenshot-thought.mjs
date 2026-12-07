@@ -58,6 +58,7 @@ const page = await desktop.newPage();
 watch(page);
 
 await capture(page, "thought-home", "/thought", { fullPage: true });
+await capture(page, "thought-systems", "/thought", { anchor: "#systems" });
 await capture(page, "thought-map", "/thought/map", { fullPage: true });
 await capture(page, "thought-classics", "/thought/classics", {
   fullPage: true,
@@ -141,6 +142,26 @@ const fontAfter = await page
   .first()
   .evaluate((element) => getComputedStyle(element).fontSize);
 
+// Interaction: thought system cards and pending state.
+await page.goto(`${BASE}/thought`, { waitUntil: "networkidle" });
+await page.waitForTimeout(300);
+const systemCards = await page.locator(".thought-system-card").count();
+const systemPortraits = await page
+  .locator(".thought-system-portrait img")
+  .count();
+const portraitCreditLinks = await page
+  .locator(".thought-portrait-credits a")
+  .count();
+const pendingSystems = await page
+  .locator(".thought-system-card.is-upcoming")
+  .count();
+const pendingSystemLinks = await page
+  .locator(".thought-system-card.is-upcoming a")
+  .count();
+const publishedSystemLinks = await page
+  .locator(".thought-system-card.is-published a")
+  .count();
+
 // Mobile captures.
 const mobile = await browser.newContext({
   viewport: { width: 390, height: 844 },
@@ -183,6 +204,12 @@ const report = {
     classicFontChanged: fontBefore !== fontAfter,
     classicFontBefore: fontBefore,
     classicFontAfter: fontAfter,
+    systemCards,
+    systemPortraits,
+    portraitCreditLinks,
+    pendingSystems,
+    pendingSystemLinks,
+    publishedSystemLinks,
   },
 };
 

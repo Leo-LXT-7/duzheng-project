@@ -1,4 +1,5 @@
 import topicJson from "../../content/thought/deng/topic.json";
+import systemsJson from "../../content/thought/systems.json";
 import sourcesJson from "../../content/thought/deng/sources.json";
 import conceptsJson from "../../content/thought/deng/concepts.json";
 import classicsJson from "../../content/thought/deng/classics.json";
@@ -14,10 +15,17 @@ import type {
   ComparisonStudy,
   EvolutionTrack,
   ProblemStudy,
+  ThoughtSection,
   ThoughtSource,
+  ThoughtSystem,
+  ThoughtSystemsData,
   ThoughtTopic,
 } from "./thoughtTypes";
 
+const thoughtSystemsData = systemsJson as unknown as ThoughtSystemsData;
+
+export const thoughtSection: ThoughtSection = thoughtSystemsData.section;
+export const thoughtSystems: ThoughtSystem[] = thoughtSystemsData.systems;
 export const thoughtTopic = topicJson as unknown as ThoughtTopic;
 export const thoughtSources = sourcesJson as unknown as ThoughtSource[];
 export const conceptNodes = (conceptsJson as unknown as {
@@ -36,6 +44,12 @@ export function getThoughtSource(
   sourceId: string,
 ): ThoughtSource | undefined {
   return thoughtSources.find((source) => source.id === sourceId);
+}
+
+export function getThoughtSystem(
+  systemId: string,
+): ThoughtSystem | undefined {
+  return thoughtSystems.find((system) => system.id === systemId);
 }
 
 export function getThoughtSources(sourceIds: string[]): ThoughtSource[] {

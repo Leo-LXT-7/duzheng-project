@@ -42,6 +42,54 @@ export interface ThoughtTopic {
   methodNote: string;
 }
 
+export type ThoughtSystemStatus = "published" | "upcoming";
+
+export interface ThoughtPortrait {
+  src: string;
+  alt: string;
+  caption: string;
+  credit: string;
+  license: string;
+  licenseUrl: string;
+  sourceUrl: string;
+  position: string;
+}
+
+export interface ThoughtSystem {
+  id: string;
+  title: string;
+  shortTitle: string;
+  period: string;
+  status: ThoughtSystemStatus;
+  statusLabel: string;
+  summary: string;
+  questions?: string[];
+  note?: string;
+  highlights?: string[];
+  href?: string;
+  portrait: ThoughtPortrait;
+}
+
+export interface ThoughtSection {
+  kicker: string;
+  title: string;
+  subtitle: string;
+  lead: string;
+  description: string;
+  currentSystemId: string;
+  methodNote: string;
+  disclaimer: string;
+  systemsKicker: string;
+  systemsTitle: string;
+  systemsDescription: string;
+  systemsNote: string;
+}
+
+export interface ThoughtSystemsData {
+  section: ThoughtSection;
+  systems: ThoughtSystem[];
+}
+
 export interface Quote {
   text: string;
   sourceId: string;

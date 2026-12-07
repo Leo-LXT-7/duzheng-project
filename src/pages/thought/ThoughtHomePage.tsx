@@ -2,10 +2,14 @@ import { Link } from "react-router-dom";
 import PageTitle from "../../components/PageTitle";
 import SectionHeading from "../../components/SectionHeading";
 import { ArrowIcon, BookIcon } from "../../components/Icons";
+import ModuleGlyph from "../../components/thought/ModuleGlyph";
+import SystemGrid from "../../components/thought/SystemGrid";
 import {
   caseStudies,
   classicStudies,
   problemStudies,
+  thoughtSection,
+  thoughtSystems,
   thoughtTopic,
 } from "../../lib/thoughtContent";
 
@@ -22,9 +26,19 @@ export default function ThoughtHomePage() {
   const firstProblem = problemStudies[0];
   return (
     <>
-      <PageTitle title="邓小平理论研究" />
+      <PageTitle title="思想理论研究" />
       <section className="page-section thought-home">
         <div className="container">
+          <section className="thought-systems" id="systems">
+            <SectionHeading
+              kicker={thoughtSection.systemsKicker}
+              title={thoughtSection.systemsTitle}
+              description={thoughtSection.systemsDescription}
+            />
+            <SystemGrid systems={thoughtSystems} />
+            <p className="thought-systems-note">{thoughtSection.systemsNote}</p>
+          </section>
+
           <section className="thought-opening">
             <div className="thought-opening-main">
               <span className="thought-label">研究问题 / RESEARCH QUESTION</span>
@@ -62,7 +76,10 @@ export default function ThoughtHomePage() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="thought-module-main">
-                    <strong>{module.title}</strong>
+                    <span className="thought-module-title">
+                      <ModuleGlyph moduleId={module.id} />
+                      <strong>{module.title}</strong>
+                    </span>
                     <em>{module.question}</em>
                   </span>
                   <span className="thought-module-desc">{module.description}</span>

@@ -207,10 +207,11 @@ export default function HomePage() {
             <p>
               以 31 篇原始文献为底座，重建邓小平理论的思想逻辑，
               追踪概念在历史中的演化，并在农村改革、经济特区、国企改革与体制转型中检验它的解释力。
+              毛泽东思想与习近平新时代中国特色社会主义思想研究正在准备中。
             </p>
             <div className="thought-entry-actions">
               <Link to="/thought" className="button button-primary">
-                进入邓小平理论研究 <ArrowIcon size={15} />
+                进入思想研究 <ArrowIcon size={15} />
               </Link>
               <Link to="/thought/map" className="text-link">
                 打开思想图谱

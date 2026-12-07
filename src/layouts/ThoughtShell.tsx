@@ -3,9 +3,16 @@ import Breadcrumbs from "../components/Breadcrumbs";
 import { ArrowIcon, BookIcon } from "../components/Icons";
 import MiniGraph from "../components/thought/MiniGraph";
 import topicJson from "../../content/thought/deng/topic.json";
-import type { ThoughtTopic } from "../lib/thoughtTypes";
+import systemsJson from "../../content/thought/systems.json";
+import type {
+  ThoughtSection,
+  ThoughtSystemsData,
+  ThoughtTopic,
+} from "../lib/thoughtTypes";
 
 const thoughtTopic = topicJson as unknown as ThoughtTopic;
+const thoughtSection = (systemsJson as unknown as ThoughtSystemsData)
+  .section as ThoughtSection;
 
 const navItems = [
   { to: "/thought", label: "总览", end: true },
@@ -34,32 +41,36 @@ export default function ThoughtShell() {
             items={[
               { label: "首页", to: "/" },
               { label: "思想理论研究", to: "/thought" },
-              { label: isHome ? thoughtTopic.title : currentLabel },
+              { label: isHome ? "总览" : currentLabel },
             ]}
           />
 
           <div className="thought-hero-grid">
             <div className="thought-hero-main">
-              <span className="kicker">{thoughtTopic.kicker}</span>
+              <span className="kicker">{thoughtSection.kicker}</span>
               {isHome ? (
-                <h1>{thoughtTopic.title}</h1>
+                <h1>{thoughtSection.title}</h1>
               ) : (
-                <p className="thought-hero-title">{thoughtTopic.title}</p>
+                <p className="thought-hero-title">{thoughtSection.title}</p>
               )}
-              <p className="thought-subtitle">{thoughtTopic.subtitle}</p>
+              <p className="thought-subtitle">
+                {isHome
+                  ? thoughtSection.subtitle
+                  : `当前专题：${thoughtTopic.title}`}
+              </p>
               {isHome && (
                 <>
-                  <p className="thought-lead">{thoughtTopic.lead}</p>
+                  <p className="thought-lead">{thoughtSection.lead}</p>
                   <p className="thought-description">
-                    {thoughtTopic.description}
+                    {thoughtSection.description}
                   </p>
                   <div className="thought-hero-actions">
                     <Link to="/thought/map" className="button button-primary">
-                      进入思想全景 <ArrowIcon size={15} />
+                      进入当前专题 <ArrowIcon size={15} />
                     </Link>
-                    <Link to="/thought/classics" className="text-link">
-                      从经典精读开始 <ArrowIcon size={14} />
-                    </Link>
+                    <a href="#systems" className="text-link">
+                      查看思想体系 <ArrowIcon size={14} />
+                    </a>
                   </div>
                 </>
               )}
@@ -72,19 +83,33 @@ export default function ThoughtShell() {
             </div>
 
             {isHome ? (
-              <aside className="thought-hero-aside" aria-label="思想图谱预览">
+              <aside
+                className="thought-hero-aside"
+                aria-label={`当前专题：${thoughtTopic.title}`}
+              >
+                <p className="thought-hero-aside-label">
+                  当前专题
+                  <span>{thoughtTopic.title}</span>
+                </p>
                 <MiniGraph />
+                <p className="thought-hero-aside-foot">
+                  {thoughtTopic.stats[0].value} 篇原始文献 ·{" "}
+                  {thoughtTopic.stats[0].note}
+                </p>
               </aside>
             ) : (
               <aside className="thought-hero-note">
                 <span>研究原则</span>
-                <p>{thoughtTopic.methodNote}</p>
+                <p>{thoughtSection.methodNote}</p>
               </aside>
             )}
           </div>
 
           {isHome && (
             <>
+              <p className="thought-stat-caption">
+                当前专题数据 · {thoughtTopic.title}
+              </p>
               <dl className="thought-stat-strip">
                 {thoughtTopic.stats.map((stat) => (
                   <div key={stat.label}>
@@ -94,7 +119,7 @@ export default function ThoughtShell() {
                   </div>
                 ))}
               </dl>
-              <p className="thought-disclaimer">{thoughtTopic.disclaimer}</p>
+              <p className="thought-disclaimer">{thoughtSection.disclaimer}</p>
             </>
           )}
         </div>

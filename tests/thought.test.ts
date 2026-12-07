@@ -8,7 +8,9 @@ import {
   evolutionTracks,
   getThoughtSource,
   problemStudies,
+  thoughtSection,
   thoughtSources,
+  thoughtSystems,
   thoughtTopic,
 } from "../src/lib/thoughtContent";
 
@@ -45,6 +47,73 @@ describe("思想研究内容完整性", () => {
     const paths = thoughtTopic.modules.map((module) => module.path);
     expect(new Set(paths).size).toBe(paths.length);
     expect(thoughtTopic.stats.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it("三个思想体系并列，两个专题明确标注待研究", () => {
+    expect(thoughtSection.title).toBe("思想理论研究");
+    expect(thoughtSection.currentSystemId).toBe("deng-xiaoping");
+    expect(thoughtSection.systemsTitle.length).toBeGreaterThan(5);
+    expect(thoughtSection.systemsNote.length).toBeGreaterThan(20);
+    expect(thoughtSystems).toHaveLength(3);
+    expect(new Set(thoughtSystems.map((system) => system.id)).size).toBe(3);
+
+    const published = thoughtSystems.filter(
+      (system) => system.status === "published",
+    );
+    const upcoming = thoughtSystems.filter(
+      (system) => system.status === "upcoming",
+    );
+
+    expect(published.map((system) => system.id)).toEqual(["deng-xiaoping"]);
+    expect(upcoming.map((system) => system.id).sort()).toEqual([
+      "mao-zedong",
+      "xi-jinping",
+    ]);
+    expect(upcoming.map((system) => system.shortTitle)).toEqual([
+      "毛泽东思想",
+      "习近平新时代中国特色社会主义思想",
+    ]);
+
+    for (const system of upcoming) {
+      expect(system.statusLabel, system.id).toBe("待研究");
+      expect(system.period.length, system.id).toBeGreaterThan(3);
+      expect(system.summary.length, system.id).toBeGreaterThan(30);
+      expect(system.questions?.length, system.id).toBeGreaterThanOrEqual(2);
+      expect(system.note?.length, system.id).toBeGreaterThan(20);
+      expect(system.href, system.id).toBeUndefined();
+    }
+
+    for (const system of thoughtSystems) {
+      expect(system.title.length, system.id).toBeGreaterThan(3);
+      expect(system.shortTitle.length, system.id).toBeGreaterThan(2);
+      expect(["published", "upcoming"], system.id).toContain(system.status);
+      expect(system.portrait.src, system.id).toMatch(
+        /^\/images\/thought\/portrait-.+\.jpg$/,
+      );
+      expect(system.portrait.alt.length, system.id).toBeGreaterThan(5);
+      expect(system.portrait.caption.length, system.id).toBeGreaterThan(5);
+      expect(system.portrait.credit.length, system.id).toBeGreaterThan(10);
+      expect(
+        [
+          "Public domain",
+          "Public domain (U.S. Government work)",
+          "CC BY 4.0",
+        ],
+        system.id,
+      ).toContain(system.portrait.license);
+      expect(system.portrait.licenseUrl, system.id).toMatch(
+        /^https:\/\/creativecommons\.org\//,
+      );
+      expect(system.portrait.sourceUrl, system.id).toMatch(
+        /^https:\/\/commons\.wikimedia\.org\//,
+      );
+      expect(system.portrait.position, system.id).toMatch(/^\d+% \d+%$/);
+    }
+
+    const portraitSources = thoughtSystems.map(
+      (system) => system.portrait.src,
+    );
+    expect(new Set(portraitSources).size).toBe(portraitSources.length);
   });
 
   it("思想图谱节点与关系可解析", () => {
@@ -196,6 +265,8 @@ describe("思想研究内容完整性", () => {
 
   it("不包含占位或虚构标记", () => {
     const serialized = JSON.stringify({
+      thoughtSection,
+      thoughtSystems,
       thoughtTopic,
       thoughtSources,
       conceptNodes,
