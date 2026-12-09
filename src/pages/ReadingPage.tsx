@@ -41,7 +41,7 @@ interface ParagraphBlockProps {
   sectionLabel?: string;
   interpretations: Interpretation[];
   sources: Source[];
-  mode: "compare" | "original";
+  mode: "focus" | "original";
 }
 
 function ParagraphBlock({
@@ -77,7 +77,7 @@ function ParagraphBlock({
           />
         </div>
       </div>
-      {mode === "compare" &&
+      {mode === "focus" &&
         anchored.map((interpretation) => (
           <InterpretationCard
             key={interpretation.id}
@@ -109,7 +109,7 @@ export default function ReadingPage() {
     getChapter(policyDocument, fallbackChapterId) ??
     policyDocument.chapters[0];
 
-  const [mode, setMode] = useState<"compare" | "original">("compare");
+  const [mode, setMode] = useState<"focus" | "original">("focus");
   const [fontScale, setFontScale] = useState(() => getFontScale());
   const [activeSection, setActiveSection] = useState("");
   const [drawer, setDrawer] = useState<"chapters" | "sources" | null>(null);
@@ -120,12 +120,31 @@ export default function ReadingPage() {
   const sourcesDrawerRef = useRef<HTMLElement>(null);
   const chapterTitleRef = useRef<HTMLHeadingElement>(null);
   const focusChapterAfterNavigation = useRef(false);
+  const pendingHashScroll = useRef<string | null>(null);
 
   const isFirstChapter = chapter.id === policyDocument.chapters[0].id;
   const chapterInterpretations = getChapterInterpretations(
     interpretations,
     chapter.id,
   );
+  const interpretedParagraphIds = new Set(
+    chapterInterpretations.map((item) => item.anchorParagraphId),
+  );
+  const isParagraphVisible = (paragraph: Paragraph) =>
+    mode === "original" || interpretedParagraphIds.has(paragraph.id);
+  const visibleParagraphCount = [
+    ...(isFirstChapter ? policyDocument.preamble : []),
+    ...chapter.introParagraphs,
+    ...chapter.sections.flatMap((section) => section.paragraphs),
+  ].filter(isParagraphVisible).length;
+  const visiblePreamble = policyDocument.preamble.filter(isParagraphVisible);
+  const visibleIntro = chapter.introParagraphs.filter(isParagraphVisible);
+  const visibleSections = chapter.sections
+    .map((section) => ({
+      ...section,
+      paragraphs: section.paragraphs.filter(isParagraphVisible),
+    }))
+    .filter((section) => section.paragraphs.length > 0);
   const previousChapter = getPreviousChapter(policyDocument, chapter.id);
   const nextChapter = getNextChapter(policyDocument, chapter.id);
   const block = policyDocument.blocks.find((item) =>
@@ -144,20 +163,36 @@ export default function ReadingPage() {
 
   const outline = useMemo<OutlineItem[]>(() => {
     const items: OutlineItem[] = [];
-    if (isFirstChapter && policyDocument.preamble.length > 0) {
+    const interpretedIds = new Set(
+      chapterInterpretations.map((item) => item.anchorParagraphId),
+    );
+    const showParagraphs = (paragraphs: Paragraph[]) =>
+      mode === "original" ||
+      paragraphs.some((paragraph) => interpretedIds.has(paragraph.id));
+    if (
+      isFirstChapter &&
+      showParagraphs(policyDocument.preamble)
+    ) {
       items.push({ id: "document-preamble", label: "开头语" });
     }
-    if (chapter.introParagraphs.length > 0) {
+    if (showParagraphs(chapter.introParagraphs)) {
       items.push({ id: `${chapter.id}-intro`, label: "本章导读" });
     }
     for (const section of chapter.sections) {
+      if (!showParagraphs(section.paragraphs)) continue;
       items.push({
         id: section.id,
         label: `${section.label} ${section.navTitle}`,
       });
     }
     return items;
-  }, [chapter, isFirstChapter, policyDocument.preamble.length]);
+  }, [
+    chapter,
+    chapterInterpretations,
+    isFirstChapter,
+    mode,
+    policyDocument.preamble,
+  ]);
 
   const chapterSourceIds = new Set<string>([
     policyDocument.sourceId,
@@ -178,6 +213,37 @@ export default function ReadingPage() {
       navigate(`/topics/${topic.id}/reading/${chapter.id}`, { replace: true });
     }
   }, [chapterId, chapter.id, navigate, policyDocument, topic.id]);
+
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (!hash) return;
+    const paragraphIds = new Set(
+      [
+        ...policyDocument.preamble,
+        ...chapter.introParagraphs,
+        ...chapter.sections.flatMap((section) => section.paragraphs),
+      ].map((paragraph) => paragraph.id),
+    );
+    const interpretedIds = new Set(
+      chapterInterpretations.map((item) => item.anchorParagraphId),
+    );
+    if (paragraphIds.has(hash) && !interpretedIds.has(hash)) {
+      pendingHashScroll.current = hash;
+      setMode("original");
+    }
+    // Only run when the chapter changes; the hash is read once on entry.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chapter.id]);
+
+  useEffect(() => {
+    const hash = pendingHashScroll.current;
+    if (mode !== "original" || !hash) return;
+    pendingHashScroll.current = null;
+    const frame = window.requestAnimationFrame(() => {
+      window.document.getElementById(hash)?.scrollIntoView();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [mode]);
 
   useEffect(() => {
     setActiveSection(outline[0]?.id ?? chapter.id);
@@ -376,15 +442,27 @@ export default function ReadingPage() {
               )}
               <p className="chapter-summary">{chapter.summary}</p>
               <div className="chapter-meta">
-                <span>{chapterChars} 字原文</span>
-                <span className="meta-dot" aria-hidden="true" />
-                <span>约 {chapterMinutes} 分钟</span>
-                <span className="meta-dot" aria-hidden="true" />
-                <span>{chapterInterpretations.length} 篇解读</span>
+                {mode === "focus" ? (
+                  <>
+                    <span>全章 {chapterChars} 字</span>
+                    <span className="meta-dot" aria-hidden="true" />
+                    <span>{chapterInterpretations.length} 篇重点解读</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{chapterChars} 字原文</span>
+                    <span className="meta-dot" aria-hidden="true" />
+                    <span>约 {chapterMinutes} 分钟</span>
+                    <span className="meta-dot" aria-hidden="true" />
+                    <span>{chapterInterpretations.length} 篇解读</span>
+                  </>
+                )}
               </div>
               <p className="coverage-inline">
                 {chapterInterpretations.length > 0
-                  ? `本章已完成 ${chapterInterpretations.length} 篇重点段落解读，其余原文保留，解读持续补充中。`
+                  ? mode === "focus"
+                    ? `本章已完成 ${chapterInterpretations.length} 篇重点段落解读，当前仅显示已解读片段；完整原文可在「全文原文」中查看。`
+                    : `本章原文已完整收录，共 ${chapterInterpretations.length} 篇重点段落解读，可在「重点解读」中查看。`
                   : "本章原文已完整收录，解读尚在研究中；未完成的解读不以低质量内容填充。"}
               </p>
             </header>
@@ -393,11 +471,11 @@ export default function ReadingPage() {
               <div className="mode-toggle" role="group" aria-label="阅读模式">
                 <button
                   type="button"
-                  className={mode === "compare" ? "is-active" : undefined}
-                  onClick={() => setMode("compare")}
-                  aria-pressed={mode === "compare"}
+                  className={mode === "focus" ? "is-active" : undefined}
+                  onClick={() => setMode("focus")}
+                  aria-pressed={mode === "focus"}
                 >
-                  对照阅读
+                  重点解读
                 </button>
                 <button
                   type="button"
@@ -405,7 +483,7 @@ export default function ReadingPage() {
                   onClick={() => setMode("original")}
                   aria-pressed={mode === "original"}
                 >
-                  仅原文
+                  全文原文
                 </button>
               </div>
               <div className="reading-tools">
@@ -435,21 +513,32 @@ export default function ReadingPage() {
 
             {mode === "original" && chapterInterpretations.length > 0 && (
               <div className="mode-note">
-                当前为原文模式，已隐藏 {chapterInterpretations.length} 篇解读。
-                <button type="button" onClick={() => setMode("compare")}>
-                  切换回对照
+                当前为全文原文模式，已隐藏 {chapterInterpretations.length} 篇解读。
+                <button type="button" onClick={() => setMode("focus")}>
+                  切换回重点解读
                 </button>
               </div>
             )}
 
-            {isFirstChapter && policyDocument.preamble.length > 0 && (
+            {mode === "focus" && visibleParagraphCount === 0 && (
+              <div className="mode-note">
+                本章暂无已完成的重点解读，解读仍在研究中。
+                <button type="button" onClick={() => setMode("original")}>
+                  阅读全文原文
+                </button>
+              </div>
+            )}
+
+            {isFirstChapter && visiblePreamble.length > 0 && (
               <section className="reading-section" id="document-preamble">
                 <div className="section-head">
                   <span className="section-label">开头语</span>
                   <h2>文件开头语</h2>
                 </div>
-                <div className="original-label">文件原文</div>
-                {policyDocument.preamble.map((paragraph) => (
+                <div className="original-label">
+                  {mode === "focus" ? "原文片段" : "文件原文"}
+                </div>
+                {visiblePreamble.map((paragraph) => (
                   <ParagraphBlock
                     key={paragraph.id}
                     paragraph={paragraph}
@@ -465,7 +554,7 @@ export default function ReadingPage() {
               </section>
             )}
 
-            {chapter.introParagraphs.length > 0 && (
+            {visibleIntro.length > 0 && (
               <section
                 className="reading-section chapter-intro-section"
                 id={`${chapter.id}-intro`}
@@ -474,8 +563,10 @@ export default function ReadingPage() {
                   <span className="section-label">导读</span>
                   <h2>本章导读</h2>
                 </div>
-                <div className="original-label">文件原文</div>
-                {chapter.introParagraphs.map((paragraph) => (
+                <div className="original-label">
+                  {mode === "focus" ? "原文片段" : "文件原文"}
+                </div>
+                {visibleIntro.map((paragraph) => (
                   <ParagraphBlock
                     key={paragraph.id}
                     paragraph={paragraph}
@@ -490,7 +581,7 @@ export default function ReadingPage() {
               </section>
             )}
 
-            {chapter.sections.map((section) => (
+            {visibleSections.map((section) => (
               <section
                 className="reading-section"
                 id={section.id}
@@ -503,7 +594,9 @@ export default function ReadingPage() {
                     <span className="editorial-tag">编者提要</span>
                   )}
                 </div>
-                <div className="original-label">文件原文</div>
+                <div className="original-label">
+                  {mode === "focus" ? "原文片段" : "文件原文"}
+                </div>
                 {section.paragraphs.map((paragraph) => (
                   <ParagraphBlock
                     key={paragraph.id}

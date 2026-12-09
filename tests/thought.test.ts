@@ -53,7 +53,7 @@ describe("思想研究内容完整性", () => {
     expect(thoughtSection.title).toBe("思想理论研究");
     expect(thoughtSection.currentSystemId).toBe("deng-xiaoping");
     expect(thoughtSection.systemsTitle.length).toBeGreaterThan(5);
-    expect(thoughtSection.systemsNote.length).toBeGreaterThan(20);
+    expect(thoughtSection.systemsDescription.length).toBeGreaterThan(20);
     expect(thoughtSystems).toHaveLength(3);
     expect(new Set(thoughtSystems.map((system) => system.id)).size).toBe(3);
 

@@ -1485,46 +1485,6 @@ mark {
   max-width: 820px;
 }
 
-.about-two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-top: 24px;
-}
-
-.about-list-card {
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-}
-
-.about-list-card.is-muted {
-  background: rgba(241, 236, 226, 0.45);
-}
-
-.about-list-card h3 {
-  margin-bottom: 10px;
-  font-size: 16px;
-}
-
-.about-list-card li {
-  position: relative;
-  padding: 4px 0 4px 14px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.75;
-}
-
-.about-list-card li::before {
-  content: "";
-  position: absolute;
-  top: 0.85em;
-  left: 0;
-  width: 4px;
-  height: 4px;
-  background: var(--warm);
-}
-
 .content-type-list {
   border-top: 1px solid var(--line);
 }

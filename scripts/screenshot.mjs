@@ -108,10 +108,10 @@ await page.goto(`${BASE}/topics/fifth-plenum-2026/reading/d5-ch-02`, {
 });
 await page.waitForTimeout(300);
 const beforeOriginal = await page.locator(".interpretation-card").count();
-await page.getByRole("button", { name: "仅原文" }).click();
+await page.getByRole("button", { name: "全文原文", exact: true }).click();
 await page.waitForTimeout(250);
 const afterOriginal = await page.locator(".interpretation-card").count();
-await page.getByRole("button", { name: "对照阅读" }).click();
+await page.getByRole("button", { name: "重点解读", exact: true }).click();
 await page.waitForTimeout(250);
 const afterCompare = await page.locator(".interpretation-card").count();
 
