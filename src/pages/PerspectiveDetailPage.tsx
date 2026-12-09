@@ -54,9 +54,6 @@ export default function PerspectiveDetailPage() {
             <article className="perspective-main">
               <header className="perspective-hero">
                 <div className="perspective-hero-meta">
-                  <span className="priority-badge">
-                    {perspective.priority}
-                  </span>
                   <span>{perspective.publication}</span>
                   <span className="meta-dot" aria-hidden="true" />
                   <span>{formatDisplayDate(perspective.publishDate)}</span>
@@ -86,6 +83,28 @@ export default function PerspectiveDetailPage() {
                 </div>
               </header>
 
+              {perspective.updates?.map((update) => {
+                const updateSource = getSource(update.sourceId);
+                return (
+                  <div className="perspective-update" key={`${update.date}-${update.sourceId}`}>
+                    <span className="perspective-update-label">
+                      现状更新 / UPDATE · {formatDisplayDate(update.date)}
+                    </span>
+                    <p>{update.text}</p>
+                    {updateSource && (
+                      <a
+                        href={updateSource.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-link"
+                      >
+                        查看来源文件 <ExternalIcon size={12} />
+                      </a>
+                    )}
+                  </div>
+                );
+              })}
+
               <section className="analysis-section" id="basic">
                 <div className="analysis-head">
                   <span>01</span>
@@ -110,10 +129,6 @@ export default function PerspectiveDetailPage() {
                       {perspective.publication} ·{" "}
                       {formatDisplayDate(perspective.publishDate)}
                     </dd>
-                  </div>
-                  <div>
-                    <dt>资料优先级</dt>
-                    <dd>{perspective.priority}（中央领导署名文章）</dd>
                   </div>
                 </dl>
               </section>
@@ -194,7 +209,7 @@ export default function PerspectiveDetailPage() {
                 {source ? (
                   <div className="single-source-card">
                     <div className="single-source-head">
-                      <span>已核实</span>
+                      <span>信息已核实</span>
                       <span>{source.institution}</span>
                     </div>
                     <a

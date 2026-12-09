@@ -130,6 +130,9 @@ describe("内容字段完整性", () => {
       expect(perspective.increments.length).toBeGreaterThanOrEqual(3);
       expect(perspective.writingNotes.length).toBeGreaterThanOrEqual(3);
       expect(getSource(perspective.sourceId)).toBeTruthy();
+      for (const update of perspective.updates ?? []) {
+        expect(getSource(update.sourceId), `${perspective.id} -> ${update.sourceId}`).toBeTruthy();
+      }
     }
   });
 

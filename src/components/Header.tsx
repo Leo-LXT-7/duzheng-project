@@ -6,7 +6,7 @@ const navItems = [
   { to: "/", label: "首页", end: true },
   { to: "/topics", label: "专题库" },
   { to: "/thought", label: "思想研究" },
-  { to: "/library", label: "资料库" },
+  { to: "/library", label: "政策资料库" },
   { to: "/about", label: "关于读政" },
 ];
 
@@ -73,9 +73,9 @@ export default function Header() {
         </nav>
 
         <div className="header-tools">
-          <Link to="/search" className="search-trigger" aria-label="全文搜索">
+          <Link to="/search" className="search-trigger" aria-label="政策专题搜索">
             <SearchIcon size={15} />
-            <span>搜索</span>
+            <span>政策搜索</span>
             <kbd>/</kbd>
           </Link>
           <button
@@ -113,7 +113,7 @@ export default function Header() {
             <span className="mobile-nav-index">
               {String(navItems.length + 1).padStart(2, "0")}
             </span>
-            全文搜索
+            政策专题搜索
           </Link>
         </nav>
       </div>

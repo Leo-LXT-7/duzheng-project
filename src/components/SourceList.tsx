@@ -4,9 +4,14 @@ import { formatDisplayDate } from "../lib/citation";
 import { ExternalIcon } from "./Icons";
 
 const verificationLabels: Record<Source["verification"], string> = {
-  verified: "已核实",
+  verified: "已核实·信息",
   partial: "部分核实",
   pending: "待核实",
+};
+const verificationDescriptions: Record<Source["verification"], string> = {
+  verified: "核实对象：标题、作者、来源机构、发布日期与原始链接",
+  partial: "部分信息尚未完成交叉核对",
+  pending: "尚未完成核实",
 };
 
 interface SourceListProps {
@@ -46,7 +51,7 @@ export default function SourceList({
             )}
             <span
               className={`verification-badge is-${source.verification}`}
-              title={`核实状态：${verificationLabels[source.verification]}`}
+              title={`核实状态：${verificationDescriptions[source.verification]}`}
             >
               {verificationLabels[source.verification]}
             </span>

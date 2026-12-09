@@ -2,8 +2,9 @@ import { Link, NavLink, Outlet, useLocation, useParams } from "react-router-dom"
 import Breadcrumbs from "../components/Breadcrumbs";
 import { ArrowIcon, BookIcon } from "../components/Icons";
 import PageTitle from "../components/PageTitle";
-import { getTopic, getTopicBundle } from "../lib/content";
+import { getChapter, getTopic, getTopicBundle } from "../lib/content";
 import { formatDisplayDate } from "../lib/citation";
+import { getReadingPosition } from "../lib/storage";
 
 const moduleDefs = [
   { key: "overview", label: "概览", index: "01", suffix: "/overview" },
@@ -19,6 +20,25 @@ export default function TopicShell() {
   const topic = getTopic(topicId);
   const bundle = topic ? getTopicBundle(topicId) : null;
   const isOverview = location.pathname.endsWith("/overview");
+  const lastPosition = topic ? getReadingPosition(topic.id) : null;
+  const lastChapter =
+    bundle && lastPosition
+      ? getChapter(bundle.document, lastPosition.chapterId)
+      : null;
+  const firstChapter = bundle?.document.chapters[0] ?? null;
+  const resumeTo =
+    lastChapter && lastPosition
+      ? `/topics/${topic?.id ?? topicId}/reading/${lastChapter.id}${
+          lastPosition.sectionId ? `#${lastPosition.sectionId}` : ""
+        }`
+      : firstChapter
+        ? `/topics/${topic?.id ?? topicId}/reading/${firstChapter.id}`
+        : `/topics/${topicId}/reading`;
+  const resumeLabel = lastChapter
+    ? lastChapter.title === "结束语"
+      ? "继续阅读·结束语"
+      : "继续阅读"
+    : "开始阅读";
 
   if (!topic) {
     return (
@@ -149,11 +169,19 @@ export default function TopicShell() {
                 </div>
               </div>
               <Link
-                to={`/topics/${topic.id}/reading`}
+                to={resumeTo}
                 className="button button-primary button-full"
               >
-                开始阅读 <ArrowIcon size={15} />
+                {resumeLabel} <ArrowIcon size={15} />
               </Link>
+              {lastChapter && firstChapter && lastChapter.id !== firstChapter.id && (
+                <Link
+                  to={`/topics/${topic.id}/reading/${firstChapter.id}`}
+                  className="text-link topic-restart-link"
+                >
+                  从第一章开始
+                </Link>
+              )}
               <p className="topic-aside-note">
                 原文完整收录；解读按重点段落展开，未逐段解读的部分明确标注。
               </p>

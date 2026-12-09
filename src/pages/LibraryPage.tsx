@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import PageTitle from "../components/PageTitle";
 import SourceList from "../components/SourceList";
-import { SearchIcon } from "../components/Icons";
+import { ArrowIcon, SearchIcon } from "../components/Icons";
 import {
   getAllSources,
   getPublishedTopics,
@@ -48,15 +48,14 @@ export default function LibraryPage() {
 
   return (
     <>
-      <PageTitle title="资料库" />
+      <PageTitle title="政策资料库" />
       <section className="page-hero">
         <div className="container">
-          <span className="kicker">资料库 / SOURCE LIBRARY</span>
+          <span className="kicker">政策资料库 / POLICY SOURCE LIBRARY</span>
           <h1>所有研究，回到可核实的来源。</h1>
           <p className="page-hero-desc">
-            资料库收录文件原文、中央领导署名文章、权威解读、评论与历史政策文件。
-            每条记录包含作者、来源机构、发布日期、原始链接、资料类型、所属专题、
-            关联章节与核实状态。
+            本资料库收录首发政策专题的文件原文、中央领导署名文章、权威解读、评论与历史政策文件。
+            思想研究的资料另见思想资料索引。
           </p>
           <div className="page-hero-meta">
             <span>{sources.length} 份资料</span>
@@ -142,9 +141,16 @@ export default function LibraryPage() {
           <div className="coverage-note">
             <strong>使用说明</strong>
             <p>
-              资料库是读政所有解读与洞察的证据基础。引用资料时请遵守相关版权和使用要求，
-              并优先链接原始发布机构。标注“已核实”不代表对资料观点的认可，
-              仅表示元数据与原始链接已核对。
+              本资料库是政策专题解读与洞察的证据基础。引用资料时请遵守相关版权和使用要求，
+              并优先链接原始发布机构。标注“已核实·信息”指标题、作者、来源机构、发布日期与原始链接已核对，
+              不代表对资料观点的认可，也不代表每条分析结论都已复核。
+            </p>
+            <p>
+              思想研究的资料来源另见
+              <Link to="/thought/sources" className="text-link">
+                思想资料索引 <ArrowIcon size={12} />
+              </Link>
+              。
             </p>
           </div>
         </div>

@@ -236,6 +236,8 @@ ID 规则：专题 `fifth-plenum-2026`；文件段落 `d5-p-001`；章节 `d5-ch
 npm run build
 ```
 
+构建会在 `dist/` 下为主要落地页生成带独立标题、摘要和分享封面（`og:title`、`og:description`、`og:image`）的静态入口，路径包括专题概览、深度解读、多视角、政策洞察、思想研究与经典精读。部署时需让静态文件优先于 SPA 回退（上方 Nginx 的 `try_files $uri $uri/ /index.html` 已满足）；若使用全站 `/* /index.html 200` 式重写，请为这些目录保留静态文件匹配。
+
 将 `dist/` 部署到任意静态托管服务。项目使用 BrowserRouter，需要配置 SPA 回退：
 
 **Nginx**

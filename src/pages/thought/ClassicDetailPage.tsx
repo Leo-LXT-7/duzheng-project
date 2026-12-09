@@ -347,7 +347,10 @@ export default function ClassicDetailPage() {
 
   return (
     <>
-      <PageTitle title={`${classic.title}｜经典精读`} />
+      <PageTitle
+        title={`${classic.title}｜经典精读`}
+        description={classic.lead}
+      />
       <section className="page-section thought-classic-detail">
         <div className="container">
           <ClassicArticle classic={classic} />

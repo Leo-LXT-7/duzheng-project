@@ -393,7 +393,10 @@ export default function ReadingPage() {
 
   return (
     <>
-      <PageTitle title={`${topic.shortTitle} · ${chapter.title}`} />
+      <PageTitle
+        title={`${topic.shortTitle} · ${chapter.title}`}
+        description={chapter.summary}
+      />
       <section
         className="page-section reading-page"
         style={

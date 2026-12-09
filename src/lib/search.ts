@@ -171,6 +171,7 @@ export function getSearchIndex(): SearchRecord[] {
           perspective.angle,
           perspective.coreViews.join(" "),
           perspective.increments.join(" "),
+          perspective.updates?.map((update) => update.text).join(" ") ?? "",
         ].join(" "),
         sourceIds: [perspective.sourceId],
       });

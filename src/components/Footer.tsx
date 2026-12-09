@@ -29,8 +29,8 @@ export default function Footer() {
           <Link to="/">首页</Link>
           <Link to="/topics">专题库</Link>
           <Link to="/thought">思想研究</Link>
-          <Link to="/library">资料库</Link>
-          <Link to="/search">全文搜索</Link>
+          <Link to="/library">政策资料库</Link>
+          <Link to="/search">政策专题搜索</Link>
         </div>
 
         <div className="footer-column">

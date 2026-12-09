@@ -57,7 +57,7 @@ export default function TopicSourcesPage() {
             </div>
             <div>
               <strong>{verifiedCount}</strong>
-              <span>份已核实</span>
+              <span>份信息已核实</span>
             </div>
             <div>
               <strong>100%</strong>
@@ -114,8 +114,8 @@ export default function TopicSourcesPage() {
           <div className="coverage-note">
             <strong>核实说明</strong>
             <p>
-              标注“已核实”的资料，表示标题、作者、来源机构、发布日期与原始链接
-              已与权威发布交叉核对。转载页面可能变更，引用时建议优先使用中国政府网、
+              标注“已核实·信息”的资料，表示标题、作者、来源机构、发布日期与原始链接
+              已与权威发布交叉核对，不代表对资料观点的认可，也不代表每条分析结论都已复核。转载页面可能变更，引用时建议优先使用中国政府网、
               新华社、人民日报等原始来源。
             </p>
             <p>

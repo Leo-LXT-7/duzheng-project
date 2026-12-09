@@ -15,7 +15,10 @@ export default function PerspectivesPage() {
 
   return (
     <>
-      <PageTitle title={`${topic.shortTitle} · 多视角解读`} />
+      <PageTitle
+        title={`${topic.shortTitle} · 多视角解读`}
+        description={comparison.note}
+      />
       <section className="page-section perspectives-page">
         <div className="container">
           <header className="module-intro">
@@ -23,7 +26,7 @@ export default function PerspectivesPage() {
             <h1>同一份文件，不同的公开解读角度。</h1>
             <p>
               本模块研究中央领导同志和权威部门如何提出问题、组织观点、展开论证，
-              而不只是摘录结论。第一版重点收录 P0 级中央领导署名文章。
+              而不只是摘录结论。第一版对照王沪宁、蔡奇、李希三篇中央领导署名文章。
             </p>
             <div className="method-note">
               <strong>研究边界</strong>
@@ -159,9 +162,6 @@ export default function PerspectivesPage() {
                   <div className="perspective-card-head">
                     <span className="perspective-author">
                       {perspective.author}
-                    </span>
-                    <span className="priority-badge">
-                      {perspective.priority}
                     </span>
                   </div>
                   <span className="perspective-role">

@@ -125,6 +125,12 @@ export interface Interpretation {
 
 export type PerspectivePriority = "P0" | "P1" | "P2";
 
+export interface PerspectiveUpdate {
+  date: string;
+  text: string;
+  sourceId: string;
+}
+
 export interface Perspective {
   id: string;
   topicId: string;
@@ -141,6 +147,7 @@ export interface Perspective {
   documentLinks: string[];
   increments: string[];
   writingNotes: string[];
+  updates?: PerspectiveUpdate[];
   boundaryNote: string;
 }
 

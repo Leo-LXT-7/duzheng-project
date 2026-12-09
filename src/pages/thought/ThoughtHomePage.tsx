@@ -26,7 +26,7 @@ export default function ThoughtHomePage() {
   const firstProblem = problemStudies[0];
   return (
     <>
-      <PageTitle title="思想理论研究" />
+      <PageTitle title="思想理论研究" description={thoughtSection.lead} />
       <section className="page-section thought-home">
         <div className="container">
           <section className="thought-systems" id="systems">

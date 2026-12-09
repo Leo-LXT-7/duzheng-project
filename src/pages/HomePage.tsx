@@ -138,7 +138,7 @@ export default function HomePage() {
                   },
                   {
                     index: "03",
-                    title: "多视角解读",
+                    title: "领导署名文章对照",
                     text: `${bundle.perspectives.length} 篇中央领导署名文章`,
                     to: "perspectives",
                   },

@@ -70,10 +70,10 @@ export default function SearchPage() {
 
   return (
     <>
-      <PageTitle title={query ? `搜索：${query}` : "全文搜索"} />
+      <PageTitle title={query ? `搜索：${query}` : "政策专题搜索"} />
       <section className="page-hero search-hero">
         <div className="container">
-          <span className="kicker">全文搜索 / SEARCH</span>
+          <span className="kicker">政策专题搜索 / SEARCH</span>
           <h1>在首发政策专题中，检索原文、解读与资料。</h1>
           <form className="search-form" onSubmit={handleSubmit} role="search">
             <SearchIcon size={20} />
@@ -91,7 +91,7 @@ export default function SearchPage() {
           </form>
           <p className="search-scope-note">
             当前检索范围：已发布的政策专题，暂不包含思想研究内容。
-            <Link to="/thought">进入思想研究 <ArrowIcon size={12} /></Link>
+            <Link to="/thought/sources">进入思想资料索引 <ArrowIcon size={12} /></Link>
           </p>
           <div className="search-suggestions">
             <span>试试：</span>
@@ -192,8 +192,8 @@ export default function SearchPage() {
                     可以尝试更短的关键词，或检查输入是否有误。当前搜索只覆盖已发布的政策专题，暂不包含思想研究内容。
                   </p>
                   <div className="search-empty-actions">
-                    <Link to="/thought" className="button button-secondary">
-                      浏览思想研究 <ArrowIcon size={14} />
+                    <Link to="/thought/sources" className="button button-secondary">
+                      思想资料索引 <ArrowIcon size={14} />
                     </Link>
                     <Link to="/topics" className="text-link">
                       浏览专题库 <ArrowIcon size={14} />

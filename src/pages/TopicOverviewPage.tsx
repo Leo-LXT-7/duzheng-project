@@ -50,7 +50,10 @@ export default function TopicOverviewPage() {
 
   return (
     <>
-      <PageTitle title={`${topic.shortTitle} · 概览`} />
+      <PageTitle
+        title={`${topic.shortTitle} · 概览`}
+        description={topic.description}
+      />
       <section className="page-section overview-page">
         <div className="container overview-layout">
           <article className="overview-main">
