@@ -5,7 +5,7 @@ import { getChapterInterpretations } from "../lib/content";
 interface ChapterNavProps {
   bundle: TopicBundle;
   currentChapterId: string;
-  onNavigate?: () => void;
+  onNavigate?: (chapterId: string) => void;
 }
 
 export default function ChapterNav({
@@ -36,7 +36,7 @@ export default function ChapterNav({
                   isCurrent ? "chapter-link is-current" : "chapter-link"
                 }
                 aria-current={isCurrent ? "page" : undefined}
-                onClick={onNavigate}
+                onClick={() => onNavigate?.(chapter.id)}
               >
                 <span className="chapter-link-number">
                   {chapter.number ?? "·"}

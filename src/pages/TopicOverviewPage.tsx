@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import PageTitle from "../components/PageTitle";
 import SectionHeading from "../components/SectionHeading";
@@ -12,6 +13,28 @@ import {
 } from "../lib/content";
 import { formatDisplayDate } from "../lib/citation";
 import { getReadingPosition } from "../lib/storage";
+import type { Concept } from "../lib/types";
+
+function ConceptItem({ concept }: { concept: Concept }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details
+      className="concept-item"
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary>
+        <span>{concept.term}</span>
+        <span className="concept-toggle" aria-hidden="true">
+          {open ? "收起" : "展开"}
+        </span>
+      </summary>
+      <div className="concept-body">
+        <p>{concept.definition}</p>
+        {concept.note && <em>{concept.note}</em>}
+      </div>
+    </details>
+  );
+}
 
 export default function TopicOverviewPage() {
   const bundle = useTopicContext();
@@ -196,16 +219,7 @@ export default function TopicOverviewPage() {
               />
               <div className="concept-list">
                 {overview.concepts.map((concept) => (
-                  <details className="concept-item" key={concept.term}>
-                    <summary>
-                      <span>{concept.term}</span>
-                      <span className="concept-toggle">展开</span>
-                    </summary>
-                    <div className="concept-body">
-                      <p>{concept.definition}</p>
-                      {concept.note && <em>{concept.note}</em>}
-                    </div>
-                  </details>
+                  <ConceptItem key={concept.term} concept={concept} />
                 ))}
               </div>
             </section>

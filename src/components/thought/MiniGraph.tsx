@@ -49,7 +49,7 @@ export default function MiniGraph() {
         </g>
       </svg>
       <span className="thought-mini-graph-caption">
-        思想逻辑图谱
+        思想全景图谱
         <em>点击进入</em>
       </span>
     </Link>

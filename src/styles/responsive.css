@@ -410,7 +410,14 @@
     margin-bottom: 26px;
   }
 
+  .module-nav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
   .module-link {
+    flex: 1 0 auto;
+    justify-content: center;
     padding: 14px 16px;
   }
 

@@ -28,6 +28,21 @@ describe("内容基础完整性", () => {
     expect(new Set(sourceIds).size).toBe(sourceIds.length);
   });
 
+  it("关键资料使用权威链接并记录最近检查日期", () => {
+    const decision = getSource("src-decision-2026");
+    const cai = getSource("src-cai-2026");
+
+    expect(decision).toBeTruthy();
+    expect(decision!.url).toContain("news.cn");
+    expect(decision!.archiveUrl).toContain("gov.cn");
+    expect(decision!.lastCheckedAt).toBe("2026-12-09");
+
+    expect(cai).toBeTruthy();
+    expect(cai!.url).toContain("gov.cn");
+    expect(cai!.archiveUrl).toContain("nmg.gov.cn");
+    expect(cai!.lastCheckedAt).toBe("2026-12-09");
+  });
+
   it("首发专题已发布且内容完整", () => {
     expect(bundle).not.toBeNull();
     expect(getPublishedTopics().length).toBeGreaterThanOrEqual(1);

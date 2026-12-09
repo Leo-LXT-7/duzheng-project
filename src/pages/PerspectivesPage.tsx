@@ -53,7 +53,13 @@ export default function PerspectivesPage() {
           {view === "table" ? (
             <>
               <div className="table-note">{comparison.tableNote}</div>
-              <div className="perspective-table-wrap">
+              <p className="table-scroll-hint" id="perspective-table-scroll-hint">
+                表格较宽，可左右滑动查看完整对照；首列会保持可见。
+              </p>
+              <div
+                className="perspective-table-wrap"
+                aria-describedby="perspective-table-scroll-hint"
+              >
                 <table className="perspective-table">
                   <caption className="sr-only">
                     中央领导署名文章横向对照表

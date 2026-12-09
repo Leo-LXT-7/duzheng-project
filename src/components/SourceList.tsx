@@ -64,6 +64,11 @@ export default function SourceList({
             {source.author ? `${source.author} · ` : ""}
             {source.institution} · {formatDisplayDate(source.publishDate)}
           </p>
+          {!compact && source.lastCheckedAt && (
+            <p className="source-checked">
+              链接最近检查：{formatDisplayDate(source.lastCheckedAt)}
+            </p>
+          )}
           {!compact && source.note && (
             <p className="source-note">{source.note}</p>
           )}

@@ -214,7 +214,7 @@ export default function HomePage() {
                 进入思想研究 <ArrowIcon size={15} />
               </Link>
               <Link to="/thought/map" className="text-link">
-                打开思想图谱
+                打开思想全景
               </Link>
             </div>
           </div>
@@ -281,7 +281,7 @@ export default function HomePage() {
       <section className="section upcoming-section">
         <div className="container">
           <SectionHeading
-            kicker="专题库 / UPCOMING"
+            kicker="待更新专题 / UPCOMING TOPICS"
             title="持续建设中的研究专题"
             description="以下专题尚未完成资料核实与内容研究，标注为待更新。不生成虚假内容，也不建立空壳详情页。"
             action={

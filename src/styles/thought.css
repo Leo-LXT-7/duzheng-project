@@ -3710,9 +3710,20 @@
     top: 64px;
   }
 
+  .thought-nav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
   .thought-nav-link {
+    flex: 1 0 auto;
     padding: 13px 14px;
     font-size: 12px;
+    text-align: center;
+  }
+
+  .thought-systems {
+    scroll-margin-top: 190px;
   }
 
   .thought-stat-strip {
@@ -4001,6 +4012,15 @@
 }
 
 @media (max-width: 480px) {
+  .thought-nav-link {
+    padding: 11px 10px;
+    font-size: 11px;
+  }
+
+  .thought-systems {
+    scroll-margin-top: 200px;
+  }
+
   .thought-hero h1 {
   text-wrap: balance;
     font-size: 2.1rem;

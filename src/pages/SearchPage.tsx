@@ -74,7 +74,7 @@ export default function SearchPage() {
       <section className="page-hero search-hero">
         <div className="container">
           <span className="kicker">全文搜索 / SEARCH</span>
-          <h1>在原文、解读与资料中检索。</h1>
+          <h1>在首发政策专题中，检索原文、解读与资料。</h1>
           <form className="search-form" onSubmit={handleSubmit} role="search">
             <SearchIcon size={20} />
             <input
@@ -82,13 +82,17 @@ export default function SearchPage() {
               value={input}
               onChange={(event) => setInput(event.target.value)}
               placeholder="输入关键词，如“习近平党建思想”“一把手”“国有企业”"
-              aria-label="全文搜索"
+              aria-label="在首发政策专题中搜索"
               autoFocus
             />
             <button type="submit" className="button button-primary">
               搜索
             </button>
           </form>
+          <p className="search-scope-note">
+            当前检索范围：已发布的政策专题，暂不包含思想研究内容。
+            <Link to="/thought">进入思想研究 <ArrowIcon size={12} /></Link>
+          </p>
           <div className="search-suggestions">
             <span>试试：</span>
             {suggestions.map((suggestion) => (
@@ -185,8 +189,16 @@ export default function SearchPage() {
                 <div className="search-empty">
                   <h2>没有找到相关内容</h2>
                   <p>
-                    可以尝试更短的关键词，或检查输入是否有误。当前搜索只覆盖已发布专题的内容。
+                    可以尝试更短的关键词，或检查输入是否有误。当前搜索只覆盖已发布的政策专题，暂不包含思想研究内容。
                   </p>
+                  <div className="search-empty-actions">
+                    <Link to="/thought" className="button button-secondary">
+                      浏览思想研究 <ArrowIcon size={14} />
+                    </Link>
+                    <Link to="/topics" className="text-link">
+                      浏览专题库 <ArrowIcon size={14} />
+                    </Link>
+                  </div>
                 </div>
               ) : (
                 <ul className="search-results">

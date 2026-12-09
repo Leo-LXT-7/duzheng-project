@@ -20,15 +20,13 @@ export default function TopicCard({ topic }: { topic: Topic }) {
       <h3>{topic.title}</h3>
       <p className="topic-card-tagline">{topic.tagline}</p>
       <p className="topic-card-desc">{topic.description}</p>
-      <div className="topic-card-foot">
-        {isPublished ? (
+      {isPublished && (
+        <div className="topic-card-foot">
           <span className="text-link">
             进入专题 <ArrowIcon size={14} />
           </span>
-        ) : (
-          <span className="topic-card-note">{topic.expectedNote}</span>
-        )}
-      </div>
+        </div>
+      )}
     </>
   );
 

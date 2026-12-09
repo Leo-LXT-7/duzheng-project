@@ -111,6 +111,7 @@ const relationAfter = await page
 await page.getByRole("button", { name: "实践反馈", exact: true }).click();
 await page.waitForTimeout(300);
 const dimmed = await page.locator(".thought-edge.is-dimmed").count();
+const graphFilterHint = await page.locator(".thought-map-hint").innerText();
 
 // Interaction: evolution track switching.
 await page.goto(`${BASE}/thought/evolution`, { waitUntil: "networkidle" });
@@ -200,6 +201,7 @@ const report = {
     graphNodeChanged: nodeBefore !== nodeAfter,
     graphRelationSelected: relationAfter.length > 0,
     graphDimmedEdges: dimmed,
+    graphFilterHint,
     evolutionTrackChanged: trackBefore !== trackAfter,
     classicFontChanged: fontBefore !== fontAfter,
     classicFontBefore: fontBefore,

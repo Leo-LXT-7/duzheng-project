@@ -135,6 +135,28 @@ await page.locator(".search-form button[type=submit]").click();
 await page.waitForTimeout(600);
 const searchResults = await page.locator(".search-result").count();
 const searchUrl = page.url();
+const searchScopeNote = await page.locator(".search-scope-note").innerText();
+
+// Concept toggle state.
+await page.goto(`${BASE}/topics/fifth-plenum-2026/overview`, {
+  waitUntil: "networkidle",
+});
+await page.waitForTimeout(300);
+await page.locator(".concept-item summary").first().click();
+await page.waitForTimeout(200);
+const conceptToggleText = await page
+  .locator(".concept-item .concept-toggle")
+  .first()
+  .innerText();
+
+// Search empty-state link to thought research.
+await page.goto(`${BASE}/search?q=${encodeURIComponent("团结一致向前看")}`, {
+  waitUntil: "networkidle",
+});
+await page.waitForTimeout(300);
+const thoughtSearchLinks = await page
+  .getByRole("link", { name: /浏览思想研究/ })
+  .count();
 
 summary.push({
   interaction: "reading-mode",
@@ -144,7 +166,12 @@ summary.push({
   fontBefore,
   fontAfter,
 });
-summary.push({ interaction: "search", searchResults, searchUrl });
+summary.push({ interaction: "search", searchResults, searchUrl, searchScopeNote });
+summary.push({
+  interaction: "concept-toggle",
+  conceptToggleText,
+  thoughtSearchLinks,
+});
 
 // Mobile checks.
 const mobile = await browser.newContext({
@@ -170,11 +197,113 @@ await mobilePage
   .click();
 await mobilePage.waitForTimeout(350);
 const drawerOpen = await mobilePage.locator(".mobile-drawer.is-open").count();
+const drawerFocusInside = await mobilePage.evaluate(() => {
+  const drawer = document.querySelector(".mobile-drawer-chapters");
+  return drawer?.contains(document.activeElement) ?? false;
+});
+await mobilePage.keyboard.press("Tab");
+const drawerTabInside = await mobilePage.evaluate(() => {
+  const drawer = document.querySelector(".mobile-drawer-chapters");
+  return drawer?.contains(document.activeElement) ?? false;
+});
 await mobilePage.screenshot({
   path: `${OUT}/mobile-drawer.png`,
   fullPage: false,
 });
-summary.push({ interaction: "mobile-drawer", drawerOpen });
+await mobilePage.keyboard.press("Escape");
+await mobilePage.waitForTimeout(250);
+const drawerClosed = await mobilePage
+  .locator(".mobile-drawer-chapters.is-open")
+  .count();
+const focusRestored = await mobilePage.evaluate(
+  () => (document.activeElement?.textContent ?? "").trim() === "目录",
+);
+summary.push({
+  interaction: "mobile-drawer",
+  drawerOpen,
+  drawerFocusInside,
+  drawerTabInside,
+  drawerClosed,
+  focusRestored,
+});
+
+// Tablet comparison table: scroll hint and sticky first column.
+const tablet = await browser.newContext({
+  viewport: { width: 768, height: 900 },
+  deviceScaleFactor: 1,
+});
+const tabletPage = await tablet.newPage();
+watch(tabletPage);
+await tabletPage.goto(`${BASE}/topics/fifth-plenum-2026/perspectives`, {
+  waitUntil: "networkidle",
+});
+await tabletPage.waitForTimeout(300);
+const tableHintVisible =
+  (await tabletPage.locator(".table-scroll-hint").evaluate(
+    (element) => getComputedStyle(element).display,
+  )) !== "none";
+const tableFirstCellBefore = await tabletPage
+  .locator(".perspective-table tbody th")
+  .first()
+  .evaluate((element) => element.getBoundingClientRect().left);
+await tabletPage.evaluate(() => {
+  const wrap = document.querySelector(".perspective-table-wrap");
+  if (wrap) wrap.scrollLeft = 300;
+});
+await tabletPage.waitForTimeout(200);
+const tableFirstCellAfter = await tabletPage
+  .locator(".perspective-table tbody th")
+  .first()
+  .evaluate((element) => element.getBoundingClientRect().left);
+summary.push({
+  interaction: "tablet-table",
+  tableHintVisible,
+  tableFirstCellBefore,
+  tableFirstCellAfter,
+  stickyFirstColumn:
+    Math.abs(tableFirstCellBefore - tableFirstCellAfter) < 1,
+});
+
+// Narrow navigation: every module link should be visible without horizontal scrolling.
+const narrow = await browser.newContext({
+  viewport: { width: 320, height: 900 },
+  deviceScaleFactor: 1,
+  isMobile: true,
+  hasTouch: true,
+});
+const narrowPage = await narrow.newPage();
+watch(narrowPage);
+await narrowPage.goto(`${BASE}/topics/fifth-plenum-2026/overview`, {
+  waitUntil: "networkidle",
+});
+await narrowPage.waitForTimeout(300);
+const narrowModuleLinksVisible = await narrowPage.evaluate(() => {
+  const nav = document.querySelector(".module-nav");
+  if (!nav) return false;
+  const navRect = nav.getBoundingClientRect();
+  return Array.from(document.querySelectorAll(".module-link")).every((link) => {
+    const rect = link.getBoundingClientRect();
+    return rect.left >= navRect.left - 1 && rect.right <= navRect.right + 1;
+  });
+});
+await narrowPage.goto(`${BASE}/thought`, { waitUntil: "networkidle" });
+await narrowPage.waitForTimeout(300);
+const narrowThoughtLinksVisible = await narrowPage.evaluate(() => {
+  const nav = document.querySelector(".thought-nav");
+  if (!nav) return false;
+  const navRect = nav.getBoundingClientRect();
+  return Array.from(document.querySelectorAll(".thought-nav-link")).every(
+    (link) => {
+      const rect = link.getBoundingClientRect();
+      return rect.left >= navRect.left - 1 && rect.right <= navRect.right + 1;
+    },
+  );
+});
+summary.push({
+  interaction: "narrow-navigation",
+  narrowModuleLinksVisible,
+  narrowThoughtLinksVisible,
+});
 
 // Mobile menu.
 await mobilePage.goto(`${BASE}/`, { waitUntil: "networkidle" });

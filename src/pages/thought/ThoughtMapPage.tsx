@@ -26,6 +26,10 @@ export default function ThoughtMapPage() {
   const activeRelation = conceptRelations.find(
     (relation) => relation.id === activeRelationId,
   );
+  const visibleRelations =
+    filter === "all"
+      ? conceptRelations
+      : conceptRelations.filter((relation) => relation.type === filter);
   const relationFrom = activeRelation
     ? conceptNodes.find((node) => node.id === activeRelation.from)
     : null;
@@ -84,9 +88,9 @@ export default function ThoughtMapPage() {
               ))}
             </div>
             <p className="thought-map-hint">
-              当前显示：
-              {filter === "all" ? "全部关系" : `${filter}关系`}｜
-              {conceptNodes.length} 个节点，{conceptRelations.length} 条关系
+              {filter === "all"
+                ? `当前显示：全部关系｜${conceptNodes.length} 个节点，${conceptRelations.length} 条关系`
+                : `当前显示：${filter}关系｜${conceptNodes.length} 个节点，当前 ${visibleRelations.length} 条关系（全部 ${conceptRelations.length} 条）`}
             </p>
           </div>
 
@@ -283,7 +287,7 @@ export default function ThoughtMapPage() {
             </div>
             <h3>关系列表</h3>
             <ul className="thought-mobile-relations">
-              {conceptRelations.map((relation) => (
+              {visibleRelations.map((relation) => (
                 <li key={relation.id}>
                   <span style={{ color: relationColors[relation.type] }}>
                     {relation.type}

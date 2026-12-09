@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import ChapterNav from "../components/ChapterNav";
 import CopyButton from "../components/CopyButton";
@@ -114,6 +114,12 @@ export default function ReadingPage() {
   const [activeSection, setActiveSection] = useState("");
   const [drawer, setDrawer] = useState<"chapters" | "sources" | null>(null);
   const [progress, setProgress] = useState(0);
+  const chaptersButtonRef = useRef<HTMLButtonElement>(null);
+  const sourcesButtonRef = useRef<HTMLButtonElement>(null);
+  const chaptersDrawerRef = useRef<HTMLElement>(null);
+  const sourcesDrawerRef = useRef<HTMLElement>(null);
+  const chapterTitleRef = useRef<HTMLHeadingElement>(null);
+  const focusChapterAfterNavigation = useRef(false);
 
   const isFirstChapter = chapter.id === policyDocument.chapters[0].id;
   const chapterInterpretations = getChapterInterpretations(
@@ -225,6 +231,95 @@ export default function ReadingPage() {
     return () => observer.disconnect();
   }, [outline]);
 
+  useEffect(() => {
+    if (!focusChapterAfterNavigation.current) return;
+    focusChapterAfterNavigation.current = false;
+    const timer = window.setTimeout(() => {
+      chapterTitleRef.current?.focus();
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [chapter.id]);
+
+  useEffect(() => {
+    if (!drawer) return;
+    const panel =
+      drawer === "chapters"
+        ? chaptersDrawerRef.current
+        : sourcesDrawerRef.current;
+    const trigger =
+      drawer === "chapters"
+        ? chaptersButtonRef.current
+        : sourcesButtonRef.current;
+    if (!panel) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    function getFocusable() {
+      return Array.from(
+        panel!.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter(
+        (element) =>
+          element.getClientRects().length > 0 &&
+          element.getAttribute("aria-hidden") !== "true",
+      );
+    }
+
+    const initial =
+      panel.querySelector<HTMLElement>(".drawer-head button") ??
+      getFocusable()[0];
+    const focusTimer = window.setTimeout(() => initial?.focus(), 0);
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setDrawer(null);
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusable = getFocusable();
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+
+      if (!active || !panel!.contains(active)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+        return;
+      }
+      if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      }
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      trigger?.focus();
+    };
+  }, [drawer]);
+
+  function handleChapterDrawerNavigate(nextChapterId: string) {
+    if (nextChapterId !== chapter.id) {
+      focusChapterAfterNavigation.current = true;
+    }
+    setDrawer(null);
+  }
+
   function handleFontChange(next: number) {
     setFontScale(next);
     persistFontScale(next);
@@ -245,7 +340,10 @@ export default function ReadingPage() {
           <span style={{ width: `${progress}%` }} />
         </div>
 
-        <div className="container reading-layout">
+        <div
+          className="container reading-layout"
+          inert={drawer !== null ? true : undefined}
+        >
           <aside className="reading-sidebar" aria-label="章节目录">
             <div className="sidebar-sticky">
               <div className="sidebar-head">
@@ -267,7 +365,7 @@ export default function ReadingPage() {
                   {coverage.label}
                 </span>
               </div>
-              <h1>
+              <h1 ref={chapterTitleRef} tabIndex={-1}>
                 {chapter.number ? `${chapter.number}、` : ""}
                 {chapter.title}
               </h1>
@@ -312,16 +410,22 @@ export default function ReadingPage() {
               </div>
               <div className="reading-tools">
                 <button
+                  ref={chaptersButtonRef}
                   type="button"
                   className="mobile-tool-button"
+                  aria-expanded={drawer === "chapters"}
+                  aria-controls="reading-chapters-drawer"
                   onClick={() => setDrawer("chapters")}
                 >
                   <ListIcon size={16} /> 目录
                 </button>
                 <FontSizeControl value={fontScale} onChange={handleFontChange} />
                 <button
+                  ref={sourcesButtonRef}
                   type="button"
                   className="mobile-tool-button"
+                  aria-expanded={drawer === "sources"}
+                  aria-controls="reading-sources-drawer"
                   onClick={() => setDrawer("sources")}
                 >
                   资料
@@ -503,20 +607,27 @@ export default function ReadingPage() {
             type="button"
             className="drawer-backdrop"
             aria-label="关闭面板"
+            tabIndex={-1}
             onClick={() => setDrawer(null)}
           />
         )}
 
         <aside
+          ref={chaptersDrawerRef}
+          id="reading-chapters-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reading-chapters-title"
           className={
             drawer === "chapters"
               ? "mobile-drawer mobile-drawer-chapters is-open"
               : "mobile-drawer mobile-drawer-chapters"
           }
           aria-hidden={drawer !== "chapters"}
+          inert={drawer !== "chapters" ? true : undefined}
         >
           <div className="drawer-head">
-            <h2>章节目录</h2>
+            <h2 id="reading-chapters-title">章节目录</h2>
             <button
               type="button"
               aria-label="关闭目录"
@@ -528,20 +639,26 @@ export default function ReadingPage() {
           <ChapterNav
             bundle={bundle}
             currentChapterId={chapter.id}
-            onNavigate={() => setDrawer(null)}
+            onNavigate={handleChapterDrawerNavigate}
           />
         </aside>
 
         <aside
+          ref={sourcesDrawerRef}
+          id="reading-sources-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reading-sources-title"
           className={
             drawer === "sources"
               ? "mobile-drawer mobile-drawer-sources is-open"
               : "mobile-drawer mobile-drawer-sources"
           }
           aria-hidden={drawer !== "sources"}
+          inert={drawer !== "sources" ? true : undefined}
         >
           <div className="drawer-head">
-            <h2>资料与依据</h2>
+            <h2 id="reading-sources-title">资料与依据</h2>
             <button
               type="button"
               aria-label="关闭资料"

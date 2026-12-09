@@ -135,7 +135,7 @@
 
 | 测试 | 结果 |
 |---|---|
-| `npm test` | 2 个测试文件、24 项测试全部通过 |
+| `npm test` | 2 个测试文件、25 项测试全部通过 |
 | `npm run build` | TypeScript 检查与生产构建通过 |
 | `node scripts/audit.mjs` | 既有 14 条路由：0 控制台错误、0 空链接、0 重复 ID、0 横向溢出 |
 | `node scripts/screenshot.mjs` | 既有桌面/移动页面与阅读交互全部通过 |
@@ -147,9 +147,9 @@
 
 构建体积：
 
-- 首屏主包：576.23 KB（gzip 178.66 KB），与新增前基本持平。
+- 首屏主包：579.48 KB（gzip 179.64 KB），与新增前基本持平。
 - 思想研究内容分包：164.77 KB（gzip 45.05 KB），进入 `/thought` 时按需加载。
-- 样式：124.26 KB（gzip 19.89 KB）。
+- 样式：125.40 KB（gzip 20.07 KB）。
 - 人物肖像：3 张，共约 340 KB，使用 `loading="lazy"` 按页面加载。
 
 ## 八、未完成功能与内容
@@ -202,7 +202,7 @@
 - `src/styles/thought.css`：思想研究视觉系统与响应式。
 - `scripts/screenshot-thought.mjs`：思想研究截图与交互验收。
 - `tests/thought.test.ts`：内容完整性与引用校验。
-- `docs/screenshots/thought/`：17 张验收截图与 report.json。
+- `docs/screenshots/thought/`：18 张验收截图与 report.json。
 - `research/deng-xiaoping/06_thought_product_sources/`：跨时代研究与国企案例引用的补充官方文献、原始 HTML 与提取结果。
 - `docs/DELIVERY_REPORT_DENG_THEORY.md`：本报告。
 
@@ -241,7 +241,7 @@
 
 ### 3. 验证结果
 
-- `npm test`：2 个测试文件、24 项测试全部通过。
+- `npm test`：2 个测试文件、25 项测试全部通过。
 - `npm run build`：TypeScript 检查与生产构建通过。
 - `node scripts/screenshot-thought.mjs`：18 张截图，0 控制台错误，0 横向溢出；3 张体系卡、3 张人物肖像、6 个来源/授权链接、2 个待研究状态、待研究卡 0 个链接。
 - 新增截图：`docs/screenshots/thought/thought-systems.png`。

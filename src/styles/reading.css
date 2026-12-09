@@ -769,6 +769,12 @@
   letter-spacing: 0.02em;
 }
 
+.source-checked {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
 .source-note {
   margin-top: 7px;
   color: var(--muted);

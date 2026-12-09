@@ -19,14 +19,15 @@
     "author": "中共中央",
     "institution": "新华社（受权发布）",
     "publishDate": "2026-11-01",
-    "url": "https://www.scjgdj.gov.cn/B000000221/202611/126230.html",
-    "archiveUrl": "https://www.hnmsw.com/show_article.php?articleID=300622",
+    "url": "https://www.news.cn/politics/20261101/46b2b490109642b1a060834fdd1ea42e/c.html",
+    "archiveUrl": "https://www.gov.cn/yaowen/liebiao/202611/content_7084714.htm",
+    "lastCheckedAt": "2026-12-09",
     "type": "document",
     "topicIds": ["fifth-plenum-2026"],
     "relatedChapterIds": ["d5-ch-01", "d5-ch-02", "d5-ch-03", "d5-ch-04", "d5-ch-05", "d5-ch-06", "d5-ch-07", "d5-ch-08", "d5-ch-09", "d5-ch-10", "d5-ch-11"],
     "relatedPerspectiveIds": ["persp-wang", "persp-cai", "persp-li"],
     "verification": "verified",
-    "note": "全文约1.7万字，2026年10月29日由二十届五中全会通过，11月1日新华社受权全文播发。本平台正文以新华社文本为准，仅对HTML提取造成的半角标点作中文排版规范化，不改动文字。"
+    "note": "全文约1.7万字，2026年10月29日由二十届五中全会通过，11月1日新华社受权全文播发。主链接为新华网受权发布页，备用链接为中国政府网转载页。本平台正文以新华社文本为准，仅对HTML提取造成的半角标点作中文排版规范化，不改动文字。"
   },
   {
     "id": "src-xispeech-2026",
@@ -62,13 +63,15 @@
     "author": "蔡奇",
     "institution": "人民日报",
     "publishDate": "2026-11-04",
-    "url": "https://www.nmg.gov.cn/ztzl/wzqh/ywba/202611/t20261105_2974142.html",
+    "url": "https://www.gov.cn/yaowen/liebiao/202611/content_7085012.htm",
+    "archiveUrl": "https://www.nmg.gov.cn/ztzl/wzqh/ywba/202611/t20261105_2974142.html",
+    "lastCheckedAt": "2026-12-09",
     "type": "leadership-article",
     "topicIds": ["fifth-plenum-2026"],
     "relatedChapterIds": ["d5-ch-01", "d5-ch-02", "d5-ch-03", "d5-ch-04", "d5-ch-05", "d5-ch-06", "d5-ch-07", "d5-ch-08"],
     "relatedPerspectiveIds": ["persp-cai"],
     "verification": "verified",
-    "note": "中央领导同志署名文章，《人民日报》2026年11月4日刊发，内蒙古自治区人民政府网转载全文。"
+    "note": "中央领导同志署名文章，《人民日报》2026年11月4日刊发，中国政府网转载全文。"
   },
   {
     "id": "src-li-2026",

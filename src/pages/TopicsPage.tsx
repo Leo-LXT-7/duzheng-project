@@ -49,7 +49,7 @@ export default function TopicsPage() {
       <section className="section section-alt">
         <div className="container">
           <SectionHeading
-            kicker="筹备中 / UPCOMING"
+            kicker="待更新专题 / UPCOMING TOPICS"
             title="待更新专题"
             description="以下专题的具体年份、文件版本和正式名称将在后续研究中核实。当前仅展示研究方向，不提供未经验证的内容。"
           />

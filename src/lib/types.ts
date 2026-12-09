@@ -244,6 +244,7 @@ export interface Source {
   publishDate: string;
   url: string;
   archiveUrl?: string;
+  lastCheckedAt?: string;
   type: SourceType;
   topicIds: string[];
   relatedChapterIds?: string[];

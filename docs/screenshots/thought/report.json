@@ -240,6 +240,7 @@
     "graphNodeChanged": true,
     "graphRelationSelected": true,
     "graphDimmedEdges": 13,
+    "graphFilterHint": "当前显示：实践反馈关系｜12 个节点，当前 3 条关系（全部 16 条）",
     "evolutionTrackChanged": true,
     "classicFontChanged": true,
     "classicFontBefore": "18px",

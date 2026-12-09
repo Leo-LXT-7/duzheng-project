@@ -67,7 +67,7 @@ export default function ConceptGraph({
         className="thought-graph"
         viewBox="0 0 1100 650"
         role="img"
-        aria-label="邓小平理论思想逻辑图谱。节点与关系均可点击，移动端可使用下方列表。"
+        aria-label="邓小平理论思想全景图谱。节点与关系均可点击，移动端可使用下方列表。"
       >
         <defs>
           {relationKeys.map((type) => (

@@ -768,12 +768,6 @@ input[type="search"]::-webkit-search-cancel-button {
 
 .concept-item[open] .concept-toggle {
   color: var(--brand);
-  font-size: 0;
-}
-
-.concept-item[open] .concept-toggle::before {
-  content: "收起";
-  font-size: 10px;
 }
 
 .concept-body {
