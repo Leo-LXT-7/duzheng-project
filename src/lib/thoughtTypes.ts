@@ -75,14 +75,12 @@ export interface ThoughtSection {
   title: string;
   subtitle: string;
   lead: string;
-  description: string;
   currentSystemId: string;
   methodNote: string;
   disclaimer: string;
   systemsKicker: string;
   systemsTitle: string;
   systemsDescription: string;
-  systemsNote: string;
 }
 
 export interface ThoughtSystemsData {

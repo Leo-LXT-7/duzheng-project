@@ -25,7 +25,6 @@ const toc = [
   ["question", "核心问题"],
   ["propositions", "核心命题"],
   ["concepts", "关键概念"],
-  ["quotes", "代表性原文"],
   ["interpretation", "读政解读"],
   ["argument", "论证结构重建"],
   ["impact", "历史影响"],
@@ -133,11 +132,7 @@ function ClassicArticle({ classic }: { classic: ClassicStudy }) {
           </section>
 
           <section id="propositions" className="thought-article-section">
-            <SectionHeading
-              kicker="03 / PROPOSITIONS"
-              title="核心命题"
-              description="每一条命题都给出原文依据；命题概括是读政解读，不是原文小标题。"
-            />
+            <SectionHeading kicker="03 / PROPOSITIONS" title="核心命题" />
             <div className="thought-proposition-list">
               {classic.propositions.map((proposition, index) => (
                 <article className="thought-proposition" key={proposition.title}>
@@ -145,9 +140,10 @@ function ClassicArticle({ classic }: { classic: ClassicStudy }) {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <h3>{proposition.title}</h3>
+                    {proposition.quote && (
+                      <QuoteBlock quote={proposition.quote} showMeta={false} />
+                    )}
                     <p>{proposition.body}</p>
-                    {proposition.quote && <QuoteBlock quote={proposition.quote} />}
                   </div>
                 </article>
               ))}
@@ -176,22 +172,9 @@ function ClassicArticle({ classic }: { classic: ClassicStudy }) {
             </div>
           </section>
 
-          <section id="quotes" className="thought-article-section">
-            <SectionHeading
-              kicker="05 / QUOTES"
-              title="代表性原文"
-              description="引文保持原文表述，可复制为带出处的引文格式。"
-            />
-            <div className="thought-quote-list">
-              {classic.quotes.map((quote) => (
-                <QuoteBlock key={`${quote.text}-${quote.locator ?? ""}`} quote={quote} />
-              ))}
-            </div>
-          </section>
-
           <section id="interpretation" className="thought-article-section">
             <SectionHeading
-              kicker="06 / READING"
+              kicker="05 / READING"
               title="读政解读"
               description="以下为研究分析，不是原文观点。"
             />
@@ -207,7 +190,7 @@ function ClassicArticle({ classic }: { classic: ClassicStudy }) {
 
           <section id="argument" className="thought-article-section">
             <SectionHeading
-              kicker="07 / ARGUMENT"
+              kicker="06 / ARGUMENT"
               title="论证结构重建"
               description="读政根据原文重建的论述过程，不是邓小平本人的写作提纲。"
             />
@@ -225,7 +208,7 @@ function ClassicArticle({ classic }: { classic: ClassicStudy }) {
           </section>
 
           <section id="impact" className="thought-article-section">
-            <SectionHeading kicker="08 / IMPACT" title="历史影响" />
+            <SectionHeading kicker="07 / IMPACT" title="历史影响" />
             <div className="thought-prose">
               {classic.impact.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -234,7 +217,7 @@ function ClassicArticle({ classic }: { classic: ClassicStudy }) {
           </section>
 
           <section id="boundaries" className="thought-article-section">
-            <SectionHeading kicker="09 / BOUNDARIES" title="适用条件与局限" />
+            <SectionHeading kicker="08 / BOUNDARIES" title="适用条件与局限" />
             <ul className="thought-boundary-list">
               {classic.boundaries.map((item) => (
                 <li key={item}>{item}</li>
@@ -326,7 +309,9 @@ function ClassicArticle({ classic }: { classic: ClassicStudy }) {
         <SourceList
           sourceIds={[
             classic.archive.sourceId,
-            ...classic.quotes.map((quote) => quote.sourceId),
+            ...classic.propositions
+              .map((proposition) => proposition.quote?.sourceId)
+              .filter((sourceId): sourceId is string => Boolean(sourceId)),
           ]}
           label="本篇引用与依据"
         />

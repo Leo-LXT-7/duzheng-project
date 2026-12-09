@@ -24,7 +24,15 @@ function markerId(type: ConceptRelationType) {
   return `thought-arrow-${relationKeys.indexOf(type)}`;
 }
 
-function edgePath(from: ConceptNode, to: ConceptNode) {
+interface EdgeGeometry {
+  path: string;
+  p0: { x: number; y: number };
+  p1: { x: number; y: number };
+  p2: { x: number; y: number };
+  p3: { x: number; y: number };
+}
+
+function edgeGeometry(from: ConceptNode, to: ConceptNode): EdgeGeometry {
   const dx = to.x - from.x;
   const dy = to.y - from.y;
   const length = Math.max(1, Math.hypot(dx, dy));
@@ -37,7 +45,49 @@ function edgePath(from: ConceptNode, to: ConceptNode) {
   const curve = Math.abs(dx) * 0.28;
   const c1x = startX + (dx >= 0 ? curve : -curve);
   const c2x = endX - (dx >= 0 ? curve : -curve);
-  return `M ${startX} ${startY} C ${c1x} ${startY}, ${c2x} ${endY}, ${endX} ${endY}`;
+  return {
+    path: `M ${startX} ${startY} C ${c1x} ${startY}, ${c2x} ${endY}, ${endX} ${endY}`,
+    p0: { x: startX, y: startY },
+    p1: { x: c1x, y: startY },
+    p2: { x: c2x, y: endY },
+    p3: { x: endX, y: endY },
+  };
+}
+
+function pointOnEdge(geometry: EdgeGeometry, t: number) {
+  const mt = 1 - t;
+  const a = mt * mt * mt;
+  const b = 3 * mt * mt * t;
+  const c = 3 * mt * t * t;
+  const d = t * t * t;
+  return {
+    x: a * geometry.p0.x + b * geometry.p1.x + c * geometry.p2.x + d * geometry.p3.x,
+    y: a * geometry.p0.y + b * geometry.p1.y + c * geometry.p2.y + d * geometry.p3.y,
+  };
+}
+
+function labelPosition(
+  geometry: EdgeGeometry,
+  nodes: ConceptNode[],
+  occupied: Array<{ x: number; y: number }>,
+) {
+  const candidates = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82];
+  let fallback = pointOnEdge(geometry, 0.5);
+  for (const t of candidates) {
+    const point = pointOnEdge(geometry, t);
+    fallback = point;
+    const hitsNode = nodes.some(
+      (node) =>
+        Math.abs(point.x - node.x) < 92 && Math.abs(point.y - node.y) < 42,
+    );
+    if (hitsNode) continue;
+    const hitsLabel = occupied.some(
+      (item) => Math.hypot(point.x - item.x, point.y - item.y) < 30,
+    );
+    if (hitsLabel) continue;
+    return point;
+  }
+  return fallback;
 }
 
 interface ConceptGraphProps {
@@ -60,6 +110,7 @@ export default function ConceptGraph({
   onSelectRelation,
 }: ConceptGraphProps) {
   const byId = new Map(nodes.map((node) => [node.id, node]));
+  const labelPoints: Array<{ x: number; y: number }> = [];
 
   return (
     <div className="thought-graph-scroll">
@@ -87,20 +138,23 @@ export default function ConceptGraph({
         </defs>
 
         <g className="thought-graph-edges">
-          {relations.map((relation) => {
+          {relations.map((relation, index) => {
             const from = byId.get(relation.from);
             const to = byId.get(relation.to);
             if (!from || !to) return null;
             const dimmed = filter !== "all" && relation.type !== filter;
             const active = relation.id === activeRelationId;
             const color = relationColors[relation.type];
+            const geometry = edgeGeometry(from, to);
+            const label = labelPosition(geometry, nodes, labelPoints);
+            labelPoints.push(label);
             return (
               <g
                 key={relation.id}
                 className={`thought-edge${active ? " is-active" : ""}${dimmed ? " is-dimmed" : ""}`}
               >
                 <path
-                  d={edgePath(from, to)}
+                  d={geometry.path}
                   className="thought-edge-hit"
                   onClick={() => onSelectRelation(relation.id)}
                   onKeyDown={(event) => {
@@ -111,22 +165,24 @@ export default function ConceptGraph({
                   }}
                   role="button"
                   tabIndex={0}
-                  aria-label={`${relation.title}（${relation.type}）`}
+                  aria-label={`${String(index + 1).padStart(2, "0")} ${relation.title}（${relation.type}）`}
                 />
                 <path
-                  d={edgePath(from, to)}
+                  d={geometry.path}
                   className="thought-edge-line"
                   style={{ stroke: color }}
                   markerEnd={`url(#${markerId(relation.type)})`}
                 />
-                {active && (
-                  <circle
-                    cx={(from.x + to.x) / 2}
-                    cy={(from.y + to.y) / 2}
-                    r="4"
-                    fill={color}
-                  />
-                )}
+                <g
+                  className="thought-edge-label"
+                  aria-hidden="true"
+                  style={{ color }}
+                >
+                  <circle cx={label.x} cy={label.y} r="8.5" />
+                  <text x={label.x} y={label.y + 3.2} textAnchor="middle">
+                    {String(index + 1).padStart(2, "0")}
+                  </text>
+                </g>
               </g>
             );
           })}

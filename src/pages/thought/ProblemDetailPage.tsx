@@ -165,7 +165,6 @@ function ProblemArticle({ problem }: { problem: ProblemStudy }) {
             <SectionHeading
               kicker="07 / FRAMEWORK"
               title="可参考的分析框架"
-              description="框架不是答案，而是帮助你把问题拆开、把证据放回位置。"
             />
             <ol className="thought-framework">
               {problem.framework.map((step) => (

@@ -254,8 +254,7 @@
     padding: 64px 0;
   }
 
-  .comparison-grid,
-  .about-two-col {
+  .comparison-grid {
     grid-template-columns: 1fr;
   }
 

@@ -56,43 +56,9 @@ export default function AboutPage() {
       <section className="section">
         <div className="container about-layout">
           <article className="about-main">
-            <section className="content-block" id="position">
-              <SectionHeading
-                kicker="01 / POSITION"
-                title="产品定位"
-                description="不是资讯门户，也不是通用 AI 工具，而是围绕重要文件的政策研究产品。"
-              />
-              <p className="lead-paragraph">
-                读政围绕“读懂—读深—读广—读出价值”的认知链路组织内容：
-                先帮助用户建立对整份文件的全局认识，再逐章理解表述背后的思想与逻辑，
-                然后对照不同中央领导和权威部门的公开解读，最后落到国企工作和文稿准备的实际价值。
-              </p>
-              <div className="about-two-col">
-                <div className="about-list-card">
-                  <h3>读政是什么</h3>
-                  <ul>
-                    <li>面向国企综合文秘及管理人员的政策研究平台。</li>
-                    <li>以重要文件为入口的深度阅读与研究工具。</li>
-                    <li>强调原文、出处、可追溯性的资料型产品。</li>
-                    <li>提供多视角对照与工作参考，而不是单一结论。</li>
-                  </ul>
-                </div>
-                <div className="about-list-card is-muted">
-                  <h3>读政不是什么</h3>
-                  <ul>
-                    <li>不是官方政策发布或解释平台。</li>
-                    <li>不是新闻聚合或政务资讯门户。</li>
-                    <li>不是简单的政策摘要工具。</li>
-                    <li>不是自动生成公文或冒充领导身份的工具。</li>
-                    <li>不是通用 AI 聊天机器人。</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
             <section className="content-block" id="method">
               <SectionHeading
-                kicker="02 / METHOD"
+                kicker="01 / METHOD"
                 title="五类内容，清晰区分"
                 description="统一内容原则：通俗而不浅薄，深刻而不晦涩，分析而不臆测。"
               />
@@ -111,7 +77,7 @@ export default function AboutPage() {
 
             <section className="content-block" id="path">
               <SectionHeading
-                kicker="03 / PATH"
+                kicker="02 / PATH"
                 title="认知链路"
                 description="四大模块不是内容分类，而是从理解文件到联系实际工作的完整过程。"
               />
@@ -141,7 +107,7 @@ export default function AboutPage() {
 
             <section className="content-block" id="sources">
               <SectionHeading
-                kicker="04 / SOURCES"
+                kicker="03 / SOURCES"
                 title="资料来源与核实"
                 description="只使用合法取得的公开资料，所有引用尽可能链接到原始出处。"
               />
@@ -169,7 +135,7 @@ export default function AboutPage() {
 
             <section className="content-block" id="boundary">
               <SectionHeading
-                kicker="05 / BOUNDARY"
+                kicker="04 / BOUNDARY"
                 title="独立性与使用边界"
                 description="清楚标明平台身份，避免被误认为官方机构。"
               />
@@ -191,7 +157,7 @@ export default function AboutPage() {
 
             <section className="content-block" id="tech">
               <SectionHeading
-                kicker="06 / TECHNOLOGY"
+                kicker="05 / TECHNOLOGY"
                 title="技术与更新"
                 description="轻量静态站点，内容与页面组件分离，便于持续新增专题。"
               />
@@ -222,12 +188,11 @@ export default function AboutPage() {
             <div className="rail-card">
               <h2>本页目录</h2>
               <nav className="rail-toc">
-                <a href="#position">01 产品定位</a>
-                <a href="#method">02 内容方法</a>
-                <a href="#path">03 认知链路</a>
-                <a href="#sources">04 资料来源</a>
-                <a href="#boundary">05 使用边界</a>
-                <a href="#tech">06 技术与更新</a>
+                <a href="#method">01 内容方法</a>
+                <a href="#path">02 认知链路</a>
+                <a href="#sources">03 资料来源</a>
+                <a href="#boundary">04 使用边界</a>
+                <a href="#tech">05 技术与更新</a>
               </nav>
             </div>
             <div className="rail-card rail-card-accent">

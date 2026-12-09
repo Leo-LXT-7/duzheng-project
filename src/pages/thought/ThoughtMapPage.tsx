@@ -247,7 +247,8 @@ export default function ThoughtMapPage() {
                   <h2>从任意节点开始</h2>
                   <p className="thought-map-definition">
                     点击左侧节点或连线，查看概念释义、关系解释、关联原文与历史案例。
-                    也可以使用上方的关系类型筛选，观察某一类关系如何贯穿整个图谱。
+                    连线上的编号对应下方的「关系索引」，也可以使用上方的关系类型筛选，
+                    观察某一类关系如何贯穿整个图谱。
                   </p>
                   <div className="thought-map-boundary">
                     <span>阅读提示</span>
@@ -260,6 +261,56 @@ export default function ThoughtMapPage() {
               )}
             </aside>
           </div>
+
+          <section className="thought-map-index" aria-labelledby="map-index-title">
+            <div className="thought-map-index-head">
+              <span className="thought-label">关系索引 / RELATIONS</span>
+              <h2 id="map-index-title">每条线，都有一条可核对的依据</h2>
+              <p>
+                编号与图中连线一一对应。点击任一条目，查看这条关系为什么成立、
+                依据哪些原文，以及在什么条件下需要保留。
+              </p>
+            </div>
+            <ol className="thought-map-index-list">
+              {conceptRelations.map((relation, index) => {
+                const from = conceptNodes.find(
+                  (node) => node.id === relation.from,
+                );
+                const to = conceptNodes.find((node) => node.id === relation.to);
+                return (
+                  <li key={relation.id}>
+                    <button
+                      type="button"
+                      className={
+                        relation.id === activeRelationId ? "is-active" : undefined
+                      }
+                      onClick={() => selectRelation(relation.id)}
+                    >
+                      <span className="thought-map-index-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        className="thought-map-index-type"
+                        style={{ color: relationColors[relation.type] }}
+                      >
+                        <i
+                          style={{ background: relationColors[relation.type] }}
+                          aria-hidden="true"
+                        />
+                        {relation.type}
+                      </span>
+                      <span className="thought-map-index-path">
+                        {from?.label} → {to?.label}
+                      </span>
+                      <span className="thought-map-index-title">
+                        {relation.title}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
 
           <div className="thought-map-mobile">
             <h2>移动端阅读：按节点浏览</h2>

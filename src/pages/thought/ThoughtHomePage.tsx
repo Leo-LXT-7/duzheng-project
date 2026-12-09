@@ -36,7 +36,6 @@ export default function ThoughtHomePage() {
               description={thoughtSection.systemsDescription}
             />
             <SystemGrid systems={thoughtSystems} />
-            <p className="thought-systems-note">{thoughtSection.systemsNote}</p>
           </section>
 
           <section className="thought-opening">

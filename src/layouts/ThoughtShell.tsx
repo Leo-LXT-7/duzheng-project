@@ -61,9 +61,6 @@ export default function ThoughtShell() {
               {isHome && (
                 <>
                   <p className="thought-lead">{thoughtSection.lead}</p>
-                  <p className="thought-description">
-                    {thoughtSection.description}
-                  </p>
                   <div className="thought-hero-actions">
                     <Link to="/thought/map" className="button button-primary">
                       进入当前专题 <ArrowIcon size={15} />
